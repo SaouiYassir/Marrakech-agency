@@ -277,3 +277,61 @@
   opacity: 0.6;
   filter: invert(0.2); /* Tint it dark to match your theme text */
 }
+
+
+/* ==========================================================================
+   Premium Catalogue Link Styling
+   ========================================================================== */
+.btn-link-editorial {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  padding: 0.5rem 0;
+  margin-top: 2rem;
+  transition: color 0.3s ease;
+}
+
+/* Subtle color change on hover */
+.btn-link-editorial:hover {
+  color: var(--primary);
+}
+
+/* Elegant Animated Underline Effect */
+.btn-link-editorial::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary);
+  transform: scaleX(0.3); /* Starts compact and elegant */
+  transform-origin: bottom left;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Expand the accent line smoothly across on hover */
+.btn-link-editorial:hover::after {
+  transform: scaleX(1);
+}
+
+.catalogue-cta-container {
+  display: flex;
+  justify-content: center; /* Centers horizontal items completely */
+  align-items: center;
+  width: 100%;
+  margin-top: 3.5rem; /* Replaces the link's top margin with proper container breathing room */
+}
+
+/* Minor tweak to your existing link styles to ensure clean line rendering */
+.btn-link-editorial {
+  margin-top: 0 !important; /* Clears out structural shifts */
+}
