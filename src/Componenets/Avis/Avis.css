@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Avis Card Layout Container
+   ========================================================================== */
+.avis-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 2.5rem 2rem 2rem 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: 360px;
+  margin: 0 auto;
+  box-shadow: 0 10px 25px rgba(31, 26, 23, 0.03);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.avis-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(31, 26, 23, 0.06);
+}
+
+/* Elegant editorial oversized quotation accent */
+.quote-mark {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  color: var(--muted);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Stars Display Rating Alignment
+   ========================================================================== */
+.avis-stars {
+  display: flex;
+  gap: 2px;
+  font-size: 1.15rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.star {
+  color: var(--border);
+}
+
+.star.filled {
+  color: var(--secondary); /* Uses your warm golden brand color */
+}
+
+/* ==========================================================================
+   Review Typography Elements
+   ========================================================================== */
+.avis-comment {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  margin: 0 0 2rem 0;
+  font-style: italic;
+  flex-grow: 1; /* Pushes author header consistently down */
+}
+
+/* Footer & Name Layout */
+.avis-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.avis-line {
+  display: block;
+  width: 20px;
+  height: 1px;
+  background-color: var(--primary);
+}
+
+.avis-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+  letter-spacing: -0.01em;
+}

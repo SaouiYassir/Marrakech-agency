@@ -1,76 +1,67 @@
-/* ========================================================================== */
-/* Global fixes */
-/* ========================================================================== */
-
-.home-page,
-.home-page * {
-  box-sizing: border-box;
-}
-
 .home-page {
   font-family: var(--font-body);
-  color: var(--foreground);
   background-color: var(--background);
-  overflow-x: hidden;
+  color: var(--foreground);
 }
-
-/* ========================================================================== */
-/* 1. Hero & Reservation Engine */
-/* ========================================================================== */
 
 .hero-section {
   position: relative;
-  padding: 6rem 5% 8rem;
-  background:
-    radial-gradient(circle at 15% 20%, rgba(178, 58, 42, 0.06), transparent 45%),
-    radial-gradient(circle at 85% 0%, rgba(216, 154, 46, 0.08), transparent 50%),
-    var(--background);
-  border-bottom: 1px solid var(--border);
+  min-height: 85vh;
+  background: linear-gradient(rgba(31, 26, 23, 0.5), rgba(31, 26, 23, 0.25)), 
+              url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 5%;
 }
 
 .hero-content {
+  width: 100%;
   max-width: 900px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  align-items: center;
   text-align: center;
 }
 
-.hero-section h1 {
+.hero-content h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-  font-weight: 600;
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  color: var(--primary-foreground);
+  max-width: 800px;
   line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--foreground);
-  max-width: 720px;
-  margin: 0 auto 3rem;
+  text-shadow: 0 4px 24px rgba(31, 26, 23, 0.3);
+  margin: 0;
 }
 
 .booking-widget {
-  width: 100%;
-  background-color: #fff;
+  background-color: #ffffff;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--primary);
   border-radius: var(--radius-card);
-  box-shadow: 0 20px 48px -20px rgba(31, 26, 23, 0.18);
-  padding: 2rem;
-}
-
-.widget-form {
-  display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr auto;
-  gap: 1.25rem;
-  align-items: end;
-}
-
-.input-group {
+  padding: 2.5rem;
+  width: 100%;
+  box-shadow: 0 24px 48px rgba(31, 26, 23, 0.12);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-  text-align: left;
+  gap: 1.5rem;
 }
 
-.input-group label {
+.booking-widget-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.booking-field label {
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -78,268 +69,192 @@
   color: var(--muted-foreground);
 }
 
-.input-group select,
-.input-group input {
+.booking-field select,
+.booking-field input {
   width: 100%;
-  min-width: 0;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--foreground);
-  background-color: var(--muted);
+  padding: 0.9rem 1.25rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-button);
-  padding: 0.75rem 1rem;
-  height: 48px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.input-group select:focus,
-.input-group input:focus {
+  background-color: var(--background);
+  font-family: var(--font-body);
+  color: var(--foreground);
+  font-size: 0.95rem;
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(178, 58, 42, 0.12);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.btn-search {
-  width: 100%;
+.booking-field select:focus,
+.booking-field input:focus {
+  border-color: var(--primary);
+  background-color: #ffffff;
+}
+
+.booking-cta {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--primary-foreground);
-  background-color: var(--primary);
+  font-size: 1rem;
+  padding: 1rem 2rem;
   border: none;
   border-radius: var(--radius-button);
-  height: 48px;
-  padding: 0 1.75rem;
   cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  margin-top: 0.5rem;
 }
 
-.btn-search:hover {
-  background-color: #9a3123;
+.booking-cta:hover {
+  background-color: #922f22; 
   transform: translateY(-1px);
 }
 
-/* ========================================================================== */
-/* 2. Featured Vehicles */
-/* ========================================================================== */
+.booking-whatsapp-link {
+  background-color: transparent;
+  color: #25d366; 
+  border: 1px solid rgba(37, 211, 102, 0.3);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.booking-whatsapp-link i {
+  font-size: 1.2rem;
+}
+
+.booking-whatsapp-link:hover {
+  background-color: rgba(37, 211, 102, 0.06);
+  border-color: #25d366;
+}
 
 .fleet-section {
-  width: min(1200px, 100%);
-  padding: 5rem 5%;
+  padding: 6rem 5%;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 .section-header {
   text-align: center;
-  max-width: 560px;
-  margin: 0 auto 3rem;
+  margin-bottom: 4rem;
 }
 
 .section-header h2 {
   font-family: var(--font-display);
-  font-size: 2.25rem;
-  font-weight: 600;
+  font-size: 2.5rem;
   color: var(--foreground);
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
 }
 
 .section-header p {
   color: var(--muted-foreground);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .fleet-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2.5rem;
 }
-
-.car-card {
-  background-color: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.car-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -20px rgba(31, 26, 23, 0.2);
-}
-
-.car-image-wrapper {
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background-color: var(--muted);
-}
-
-.car-image-wrapper img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.car-details {
-  padding: 1.5rem;
-}
-
-.car-details h3 {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--foreground);
-  margin: 0 0 0.25rem;
-}
-
-.car-category {
-  font-size: 0.85rem;
-  color: var(--secondary);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  margin: 0 0 1rem;
-}
-
-.car-specs {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.25rem;
-}
-
-.car-specs span {
-  font-size: 0.85rem;
-  color: var(--muted-foreground);
-  background-color: var(--muted);
-  border-radius: var(--radius-pill);
-  padding: 0.35rem 0.85rem;
-}
-
-.car-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  align-items: center;
-  border-top: 1px solid var(--border);
-  padding-top: 1.25rem;
-}
-
-.car-price {
-  font-size: 0.95rem;
-  color: var(--muted-foreground);
-  white-space: nowrap;
-}
-
-.car-price strong {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  color: var(--foreground);
-}
-
-.btn-book {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--primary);
-  background-color: transparent;
-  border: 1.5px solid var(--primary);
-  border-radius: var(--radius-button);
-  padding: 0.6rem 1.25rem;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.btn-book:hover {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-}
-
-/* ========================================================================== */
-/* 3. Premium Advantages */
-/* ========================================================================== */
 
 .advantages-section {
-  width: min(1200px, calc(100% - 10%));
-  background-color: var(--accent);
-  padding: 4rem;
+  background-color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding: 6rem 5%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.5rem;
-  margin: 3rem auto 5rem;
-  border-radius: var(--radius-card);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 4rem;
+  text-align: center;
+}
+
+.advantage-item {
+  max-width: 320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
 .advantage-item h3 {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.4rem;
   font-weight: 600;
-  color: var(--primary-foreground);
-  margin: 0 0 0.75rem;
-}
-
-.advantage-item p {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: rgba(250, 246, 239, 0.8);
+  color: var(--foreground);
   margin: 0;
 }
 
-/* ========================================================================== */
-/* Responsive */
-/* ========================================================================== */
-
-@media screen and (max-width: 900px) {
-  .widget-form {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .btn-search {
-    grid-column: 1 / -1;
-  }
-
-  .advantages-section {
-    grid-template-columns: 1fr;
-  }
+.advantage-item p {
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
 }
 
-@media screen and (max-width: 600px) {
+.reviews-section {
+  padding: 6rem 5%;
+  background-color: var(--background);
+  border-top: 1px solid var(--border);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Optional section heading adjustments if needed to match the fleet section */
+.reviews-section .section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.reviews-section .section-header h2 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+}
+
+.reviews-section .section-header p {
+  color: var(--muted-foreground);
+  font-size: 1.1rem;
+}
+
+@media screen and (max-width: 768px) {
   .hero-section {
-    padding: 4rem 6% 5rem;
+    padding: 3.5rem 1rem;
   }
 
   .booking-widget {
-    padding: 1.25rem;
+    padding: 1.5rem;
+    gap: 1.25rem;
   }
 
-  .widget-form {
+  .booking-widget-row {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  
+  .section-header h2 {
+    font-size: 2rem;
   }
 
-  .btn-search {
-    grid-column: auto;
+  .reviews-section {
+    padding: 4rem 5%;
   }
 
-  .fleet-section {
-    padding: 4rem 6%;
-  }
-
-  .advantages-section {
-    width: 100%;
-    padding: 3rem 6%;
-    margin: 0;
-    border-radius: 0;
-  }
-
-  .car-footer {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .btn-book {
-    width: 100%;
+  .reviews-grid {
+    gap: 2rem;
   }
 }

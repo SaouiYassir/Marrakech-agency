@@ -42,8 +42,6 @@
   object-fit: cover; /* Keeps vehicles unwarped and sharp */
   display: block;
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  /* border-radius: 15px; */
-  /* transform: scale(1.06); */
 }
 
 /* Smooth zoom on car image when hovering anywhere on the card */
