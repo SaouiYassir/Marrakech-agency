@@ -5,6 +5,7 @@ import { Handshake, Shield, Infinity } from 'lucide-react';
 import agency from '../../Config/Agency.ts';
 import CarCard from '../../Componenets/CarsCard/CarCard';
 import Avis from '../../Componenets/Avis/Avis';
+import Catalogue from '../../Pages/Catalogue/Catalogue.jsx'
 
 const fleet = [
     { id: 1, name: "Range Rover Evoque", category: "SUV de luxe", transmission: "Auto", seats: 5, luggage: "3 Bagages", price: 85, image: "https://images.unsplash.com/photo-1604395924490-a3a18bb7193e?q=80&w=1002&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" }
@@ -142,28 +143,7 @@ function Home() {
                 </div>
             </section>
 
-            <section className="fleet-section">
-                <div className="section-header">
-                    <h2>Véhicules À La Une</h2>
-                    <p>Une sélection de nos véhicules les plus demandés pour arpenter la ville ocre.</p>
-                </div>
-
-                <div className="fleet-grid">
-                    {fleet.map(car => (
-                        <CarCard
-                            key={car.id}
-                            {...car}
-                            onBook={() => console.log(`Booking car ID: ${car.id}`)}
-                        />
-                    ))}
-                </div>
-
-                <div className="catalogue-cta-container">
-                    <Link to='/catalogue' className="btn-link-editorial">
-                        Voit Tout Le Catalogue →
-                    </Link>
-                </div>
-            </section>
+            <Catalogue page={false} />
 
             <section className="reviews-section">
                 <div className="reviews-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
