@@ -1,6 +1,7 @@
 import './Home.css'
 import { useState } from 'react';
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router-dom';
+import { Handshake, Shield, Infinity } from 'lucide-react';
 import agency from '../../Config/Agency.ts';
 import CarCard from '../../Componenets/CarsCard/CarCard';
 import Avis from '../../Componenets/Avis/Avis';
@@ -128,6 +129,15 @@ function Home() {
                             <i className="bi bi-whatsapp"></i>
                             Réserver directement via WhatsApp
                         </button>
+
+                        {/* Add this right underneath your </form> container in Home.jsx */}
+                        <div className="hero-trust-badges">
+                            <span className="badge-item"><span className="checkmark">✓</span> Livraison à l’aéroport</span>
+                            <span className="badge-divider">·</span>
+                            <span className="badge-item"><span className="checkmark">✓</span> Assurance incluse</span>
+                            <span className="badge-divider">·</span>
+                            <span className="badge-item"><span className="checkmark">✓</span> Assistance WhatsApp 7j/7</span>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -166,15 +176,15 @@ function Home() {
             {/* 3. PREMIUM ADVANTAGES */}
             <section className="advantages-section">
                 <div className="advantage-item">
-                    <h3>Kilométrage Illimité</h3>
+                    <h3><Infinity color='#B23A2A' /> Kilométrage Illimité</h3>
                     <p>Profitez de votre voyage sans vous soucier des distances parcourues.</p>
                 </div>
                 <div className="advantage-item">
-                    <h3>Shield Assurance Incluse</h3>
+                    <h3><Shield color='#B23A2A' /> Shield Assurance Incluse</h3>
                     <p>Conduisez l'esprit tranquille grâce à nos garanties complètes adaptées.</p>
                 </div>
                 <div className="advantage-item">
-                    <h3>Support Premium</h3>
+                    <h3><Handshake color='#B23A2A' /> Support Premium</h3>
                     <p>Notre équipe locale vous accompagne à chaque étape de votre road trip.</p>
                 </div>
             </section>

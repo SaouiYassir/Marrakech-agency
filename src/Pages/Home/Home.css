@@ -335,3 +335,75 @@
 .btn-link-editorial {
   margin-top: 0 !important; /* Clears out structural shifts */
 }
+
+
+.hero-trust-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap; /* Allows cards to wrap beautifully on small mobile screens */
+  gap: 0.75rem;
+  margin-top: 2rem;
+  width: 100%;
+  animation: fadeInBadges 0.8s ease-out both;
+}
+
+.badge-item {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  /* Change from light color to your dark body font color */
+  color: var(--foreground); 
+  letter-spacing: 0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  /* Remove the dark text-shadow since we are on a clean light background now */
+  text-shadow: none; 
+}
+
+/* Make the checkmark pop out using your signature terracotta red */
+.badge-item .checkmark {
+  color: var(--primary); 
+  font-weight: 700;
+}
+
+/* Adjust the divider dot to be a subtle dark tone */
+.badge-divider {
+  color: var(--border);
+  opacity: 0.8;
+  font-size: 1.2rem;
+  user-select: none;
+}
+
+/* Pops out the check icon with your secondary warm golden accent */
+.badge-item .checkmark {
+  color: var(--secondary); 
+  font-weight: 700;
+}
+
+
+
+/* Animation depth delay */
+@keyframes fadeInBadges {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .hero-trust-badges {
+    flex-direction: column; /* Stack vertically if phone views are tight */
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+  
+  .badge-divider {
+    display: none; /* Hide dots on vertical screens */
+  }
+}

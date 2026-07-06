@@ -1,4 +1,5 @@
 import React from 'react';
+import { UsersRound, Luggage, Joystick } from 'lucide-react';
 import './CarCard.css';
 
 function CarCard({ image, name, category, transmission, seats, luggage, price, onBook }) {
@@ -19,13 +20,13 @@ function CarCard({ image, name, category, transmission, seats, luggage, price, o
         {/* Technical Specification Chips */}
         <div className="car-specs">
           <span className="spec-chip" title="Transmission">
-            🕹️ {transmission}
+            <Joystick size={20} /> {transmission}
           </span>
           <span className="spec-chip" title="Nombre de places">
-            👥 {seats} Places
+            <UsersRound size={20} /> {seats} Places
           </span>
           <span className="spec-chip" title="Capacité bagages">
-            🧳 {luggage}
+            <Luggage size={20} /> {luggage}
           </span>
         </div>
 
