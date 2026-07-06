@@ -17,3 +17,7 @@
   --radius-image: 20px;
   --radius-pill: 999px;
 }
+
+html {
+  scroll-behavior: smooth;
+}

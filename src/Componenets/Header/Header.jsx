@@ -11,14 +11,23 @@ function Header() {
         setIsOpen(!isOpen);
     };
 
+    const handleLinkClick = () => {
+        setIsOpen(false);
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'smooth'
+        });
+    };
+
     return (
         <header>
             <div className="logo">{agency.name}</div>
             <nav className="nav-links">
-                <Link to="/">Acceuil</Link>
-                <Link to="/catalogue">Catalogue</Link>
-                <Link to="/about">Infos & Conditions</Link>
-                <Link to="/contact">Contact</Link>
+                <Link to="/" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Acceuil</Link>
+                <Link to="/catalogue" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Catalogue</Link>
+                <Link to="/about" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Infos & Conditions</Link>
+                <Link to="/contact" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Contact</Link>
             </nav>
             <div className="header-actions">
                 <div className={`hamburger ${isOpen ? 'active' : ''}`} onClick={toggleMenu}>
@@ -28,10 +37,10 @@ function Header() {
                 </div>
             </div>
             <nav className={`nav ${isOpen ? 'active' : ''}`}>
-                <Link to="/" onClick={() => setIsOpen(false)}>Acceuil</Link>
-                <Link to="/catalogue" onClick={() => setIsOpen(false)}>Catalogue</Link>
-                <Link to="/about" onClick={() => setIsOpen(false)}>Infos & Conditions</Link>
-                <Link to="/contact" onClick={() => setIsOpen(false)}>Contact</Link>         
+                <Link to="/" onClick={handleLinkClick}>Acceuil</Link>
+                <Link to="/catalogue" onClick={handleLinkClick}>Catalogue</Link>
+                <Link to="/about" onClick={handleLinkClick}>Infos & Conditions</Link>
+                <Link to="/contact" onClick={handleLinkClick}>Contact</Link>         
             </nav>
         </header>
     )

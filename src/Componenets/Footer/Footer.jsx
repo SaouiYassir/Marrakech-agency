@@ -21,10 +21,10 @@ function Footer() {
                 <div className="footer-nav">
                     <h3>Navigation</h3>
                     <div className="footer-links">
-                        <Link to="/">Accueil</Link>
-                        <Link to="/catalogue">Catalogue</Link>
-                        <Link to="/about">Infos & Conditions</Link>
-                        <Link to="/contact">Contact</Link>
+                        <Link to="/" onClick={{top: 0, left: 0, behavior: 'smooth'}}>Accueil</Link>
+                        <Link to="/catalogue" onClick={{top: 0, left: 0, behavior: 'smooth'}}>Catalogue</Link>
+                        <Link to="/about" onClick={{top: 0, left: 0, behavior: 'smooth'}}>Infos & Conditions</Link>
+                        <Link to="/contact" onClick={{top: 0, left: 0, behavior: 'smooth'}}>Contact</Link>
                     </div>
                 </div>
 
