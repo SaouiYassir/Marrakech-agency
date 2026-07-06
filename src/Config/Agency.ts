@@ -8,7 +8,7 @@ const agency = {
 
   address: {
     street: "Adresse de l'agence",
-    city: "Casablanca",
+    city: "Marrakech",
     country: "Maroc",
     mapEmbedUrl: "https://www.google.com/maps/embed?...", // your corrected Casablanca embed
   },
