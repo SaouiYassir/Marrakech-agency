@@ -168,7 +168,7 @@ function Catalogue({ page }) {
             ))}
           </div>
           <div className="catalogue-cta-container">
-            <Link to='/catalogue' onClick={{top: 0, left: 0, behavior: 'smooth'}} className="btn-link-editorial">
+            <Link to='/catalogue' onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })} className="btn-link-editorial">
               Voir Tout Le Catalogue →
             </Link>
           </div>
