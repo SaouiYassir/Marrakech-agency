@@ -4,7 +4,7 @@ const agency = {
 
   phone: "+212 XXX XXX XXX",
   whatsapp: "212XXXXXXXXX", // no + or spaces, used in wa.me links
-  email: "contact@casablancalocation.ma",
+  email: "contact@marrakechlocation.ma",
 
   address: {
     street: "Adresse de l'agence",

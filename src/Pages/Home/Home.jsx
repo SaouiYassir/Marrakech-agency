@@ -1,5 +1,6 @@
 import './Home.css'
 import { useState } from 'react';
+import agency from '../../Config/Agency.ts';
 import CarCard from '../../Componenets/CarsCard/CarCard';
 import Avis from '../../Componenets/Avis/Avis';
 
@@ -46,7 +47,7 @@ function Home() {
     const [categorie, setCategorie] = useState("");
 
     const openWhatsapp = () => {
-        const phoneNumber = "212601109965";
+        const phoneNumber = agency.whatsapp;
         const lieuLabel = LOCATIONS.find(l => l.value === lieu)?.label || lieu;
 
         const message = encodeURIComponent(
