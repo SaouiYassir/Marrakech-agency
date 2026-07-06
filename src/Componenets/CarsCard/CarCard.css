@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Car Card Base Layout
+   ========================================================================== */
+.car-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 380px; /* Perfect sizing container for grids */
+  margin: 0 auto;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), 
+              box-shadow 0.35s ease;
+}
+
+/* Elevate card slightly on hover */
+.car-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(31, 26, 23, 0.08);
+}
+
+/* ==========================================================================
+   Image Container & Effects
+   ========================================================================== */
+.car-image-wrapper {
+  background-color: var(--muted);
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* padding: 1.5rem; */
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.car-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Keeps vehicles unwarped and sharp */
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  /* border-radius: 15px; */
+  /* transform: scale(1.06); */
+}
+
+/* Smooth zoom on car image when hovering anywhere on the card */
+.car-card:hover .car-image-wrapper img {
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   Content & Specs Typography
+   ========================================================================== */
+.car-details {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.car-meta {
+  margin-bottom: 1.25rem;
+}
+
+.car-category {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.35rem;
+}
+
+.car-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Spec Pill Badges */
+.car-specs {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.spec-chip {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  background-color: var(--background);
+  color: var(--muted-foreground);
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.car-card:hover .spec-chip {
+  background-color: #ffffff;
+  border-color: var(--border);
+}
+
+/* ==========================================================================
+   Card Footer (Pricing & Interactive Action)
+   ========================================================================== */
+.car-footer {
+  margin-top: auto; /* Secure push to bottom */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.price-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.car-price {
+  font-family: var(--font-body);
+  color: var(--muted-foreground);
+  font-size: 0.85rem;
+}
+
+.car-price strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.btn-book {
+  background-color: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--foreground);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-book:hover {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
