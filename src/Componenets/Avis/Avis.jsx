@@ -8,7 +8,7 @@ function Avis({ nom, comment, stars }) {
   });
 
   return (
-    <div className="avis-card">
+    <div className="avis-card" data-aos="fade-up">
       {/* Editorial Quote Indicator Icon */}
       <span className="quote-mark">“</span>
       

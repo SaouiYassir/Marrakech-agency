@@ -7,7 +7,7 @@ function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="main-footer">
+        <footer className="main-footer" data-aos="fade-up">
             <div className="footer-container">
                 {/* Brand / Logo Column */}
                 <div className="footer-brand">
@@ -21,10 +21,10 @@ function Footer() {
                 <div className="footer-nav">
                     <h3>Navigation</h3>
                     <div className="footer-links">
-                        <Link to="/" onClick={{top: 0, left: 0, behavior: 'smooth'}}>Accueil</Link>
-                        <Link to="/catalogue" onClick={{top: 0, left: 0, behavior: 'smooth'}}>Catalogue</Link>
-                        <Link to="/about" onClick={{top: 0, left: 0, behavior: 'smooth'}}>Infos & Conditions</Link>
-                        <Link to="/contact" onClick={{top: 0, left: 0, behavior: 'smooth'}}>Contact</Link>
+                        <Link to="/" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}>Accueil</Link>
+                        <Link to="/catalogue" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}>Catalogue</Link>
+                        <Link to="/about" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}>Infos & Conditions</Link>
+                        <Link to="/contact" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}>Contact</Link>
                     </div>
                 </div>
 

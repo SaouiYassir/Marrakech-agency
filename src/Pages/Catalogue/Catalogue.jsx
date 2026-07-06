@@ -158,16 +158,16 @@ function Catalogue({ page }) {
     return (
       <>
         <section className="fleet-section">
-          <div className="section-header">
+          <div className="section-header" data-aos="fade-up">
             <h2>Véhicules À La Une</h2>
             <p>Une sélection de nos véhicules les plus demandés pour arpenter la ville ocre.</p>
           </div>
           <div className="fleet-grid">
             {FULL_FLEET.slice(0, 3).map((car) => (
-              <CarCard key={car.id} {...car} onBook={() => setSelectedCar(car)} />
+              <CarCard key={car.id} {...car} onBook={() => setSelectedCar(car)} data-aos="fade-up" />
             ))}
           </div>
-          <div className="catalogue-cta-container">
+          <div className="catalogue-cta-container" data-aos="fade-up">
             <Link to='/catalogue' onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })} className="btn-link-editorial">
               Voir Tout Le Catalogue →
             </Link>
@@ -181,7 +181,7 @@ function Catalogue({ page }) {
   // CASE: CATALOGUE COMPLET
   return (
     <div className="catalogue-page">
-      <section className="catalogue-hero">
+      <section className="catalogue-hero" data-aos="fade-up">
         <span className="catalogue-subtitle">Notre Flotte</span>
         <h1>Choisissez votre prochaine destination</h1>
         <p>Des citadines agiles pour la ville aux SUV premium pour vos escapades, trouvez le véhicule idéal.</p>
@@ -189,7 +189,7 @@ function Catalogue({ page }) {
 
       {/* Point d'ancrage pour le défilement automatique */}
       <div ref={listTopRef} className="catalogue-filters-bar">
-        <div className="tabs-container">
+        <div className="tabs-container" data-aos="fade-up">
           {FILTER_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -207,7 +207,7 @@ function Catalogue({ page }) {
           {displayedCars.length > 0 ? (
             displayedCars.map((car) => (
               <div key={car.id} className="catalogue-card-wrapper">
-                <CarCard {...car} onBook={() => setSelectedCar(car)} />
+                <CarCard {...car} onBook={() => setSelectedCar(car)} data-aos="fade-up" />
               </div>
             ))
           ) : (

@@ -5,7 +5,7 @@ function About() {
   return (
     <div className="conditions-page">
       {/* 1. En-tête de la Page */}
-      <section className="conditions-hero">
+      <section className="conditions-hero" data-aos="fade-up">
         <span className="conditions-subtitle">Transparence Totale</span>
         <h1>Informations & Conditions de Location</h1>
         <p>Tout ce qu'il faut savoir pour préparer votre roadtrip au Maroc en toute sérénité. Pas de frais cachés, pas de mauvaises surprises.</p>
@@ -16,7 +16,7 @@ function About() {
         
         <div className="accordion-group">
           
-          <details className="condition-accordion" open>
+          <details className="condition-accordion" open data-aos="fade-up">
             <summary>
               <span className="accordion-num">01</span>
               <h3>Conditions de Conducteur & Permis</h3>
@@ -31,7 +31,7 @@ function About() {
             </div>
           </details>
 
-          <details className="condition-accordion">
+          <details className="condition-accordion" data-aos="fade-up">
             <summary>
               <span className="accordion-num">02</span>
               <h3>Paiement, Tarifs & Caution</h3>
@@ -47,7 +47,7 @@ function About() {
             </div>
           </details>
 
-          <details className="condition-accordion">
+          <details className="condition-accordion" data-aos="fade-up">
             <summary>
               <span className="accordion-num">03</span>
               <h3>Politique de Carburant (Équitable)</h3>
@@ -59,7 +59,7 @@ function About() {
             </div>
           </details>
 
-          <details className="condition-accordion">
+          <details className="condition-accordion" data-aos="fade-up">
             <summary>
               <span className="accordion-num">04</span>
               <h3>Assurances & Assistance 7j/7</h3>
@@ -77,7 +77,7 @@ function About() {
         </div>
 
         {/* 3. Bloc d'appel à l'action en bas de page */}
-        <div className="conditions-footer-cta">
+        <div className="conditions-footer-cta" data-aos="fade-up">
           <h3>Une question spécifique non listée ici ?</h3>
           <p>Nos conseillers vous répondent instantanément et configurent votre offre sur-mesure.</p>
           <a href="https://wa.me/212601109965" target="_blank" rel="noopener noreferrer" className="cta-whatsapp">

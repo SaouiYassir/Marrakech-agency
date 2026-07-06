@@ -21,8 +21,8 @@ function Header() {
     };
 
     return (
-        <header>
-            <div className="logo">{agency.name}</div>
+        <header data-aos="fade-down">
+            <div className="logo" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}>{agency.name}</div>
             <nav className="nav-links">
                 <Link to="/" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Acceuil</Link>
                 <Link to="/catalogue" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Catalogue</Link>

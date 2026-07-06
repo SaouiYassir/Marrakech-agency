@@ -41,9 +41,7 @@ const sampleReviews = [
     }
 ];
 
-
 function Home() {
-
     const [lieu, setLieu] = useState(LOCATIONS[0].value);
     const [depart, setDepart] = useState("");
     const [retour, setRetour] = useState("");
@@ -68,10 +66,11 @@ function Home() {
         <div className="home-page">
             {/* 1. HERO & RESERVATION ENGINE */}
             <section className="hero-section">
+                {/* Animation d'apparition en douceur pour tout le bloc d'en-tête */}
                 <div className="hero-content">
-                    <h1>Louez plus qu'une voiture, choisissez une expérience.</h1>
+                    <h1 data-aos="fade-up" data-aos-duration="500">Louez plus qu'une voiture, choisissez une expérience.</h1>
 
-                    <div className="booking-widget">
+                    <div className="booking-widget" data-aos="fade-up" data-aos-duration="1500">
                         <div className="booking-widget-row">
                             <div className="booking-field">
                                 <label htmlFor="hero-lieu">Lieu de prise en charge</label>
@@ -131,7 +130,6 @@ function Home() {
                             Réserver directement via WhatsApp
                         </button>
 
-                        {/* Add this right underneath your </form> container in Home.jsx */}
                         <div className="hero-trust-badges">
                             <span className="badge-item"><span className="checkmark">✓</span> Livraison à l’aéroport</span>
                             <span className="badge-divider">·</span>
@@ -143,27 +141,35 @@ function Home() {
                 </div>
             </section>
 
+            {/* 2. FLEET PREVIEW SECTION */}
             <Catalogue page={false} />
 
+            {/* 3. REVIEWS SECTION */}
             <section className="reviews-section">
                 <div className="reviews-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-                    {sampleReviews.map(review => (
-                        <Avis key={review.id} {...review} />
+                    {sampleReviews.map((review, index) => (
+                        <Avis 
+                            key={review.id} 
+                            {...review}
+                        />
                     ))}
                 </div>
             </section>
 
-            {/* 3. PREMIUM ADVANTAGES */}
+            {/* 4. PREMIUM ADVANTAGES */}
             <section className="advantages-section">
-                <div className="advantage-item">
+                {/* Avantage 1 : Glisse depuis la gauche */}
+                <div className="advantage-item" data-aos="fade-up">
                     <h3><Infinity color='#B23A2A' /> Kilométrage Illimité</h3>
                     <p>Profitez de votre voyage sans vous soucier des distances parcourues.</p>
                 </div>
-                <div className="advantage-item">
+                {/* Avantage 2 : Monte depuis le bas */}
+                <div className="advantage-item" data-aos="fade-up">
                     <h3><Shield color='#B23A2A' /> Protection complète incluse</h3>
                     <p>Conduisez l'esprit tranquille grâce à nos garanties complètes adaptées.</p>
                 </div>
-                <div className="advantage-item">
+                {/* Avantage 3 : Glisse depuis la droite */}
+                <div className="advantage-item" data-aos="fade-up">
                     <h3><Handshake color='#B23A2A' /> Assistance premium 7j/7</h3>
                     <p>Notre équipe locale vous accompagne à chaque étape de votre road trip.</p>
                 </div>
@@ -172,4 +178,4 @@ function Home() {
     )
 }
 
-export default Home
+export default Home;

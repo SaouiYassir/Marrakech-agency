@@ -7,7 +7,7 @@ function Contact() {
     return (
         <div className="contact-page">
             {/* 1. En-tête Éditorial */}
-            <section className="contact-hero">
+            <section className="contact-hero" data-aos="fade-up">
                 <span className="contact-subtitle">Disponibles 24/7</span>
                 <h1>Créons ensemble votre prochain voyage</h1>
                 <p>Une question ? Une demande spécifique pour un véhicule de prestige ? Notre équipe est à votre entière disposition.</p>
@@ -17,7 +17,7 @@ function Contact() {
             <section className="contact-container">
 
                 {/* Colonne Gauche : Infos Premium */}
-                <div className="contact-info-panel">
+                <div className="contact-info-panel" data-aos="fade-right">
                     <div className="info-block">
                         <h3>Assistance Immédiate</h3>
                         <p className="info-desc">Pour une réservation urgente ou une modification de dernière minute :</p>
@@ -52,7 +52,7 @@ function Contact() {
                 </div>
 
                 {/* Colonne Droite : Le Formulaire en ligne */}
-                <div className="contact-form-panel">
+                <div className="contact-form-panel" data-aos="fade-left">
                     <div className="form-wrapper-header">
                         <h3>Envoyer un message</h3>
                         <p>Nous vous répondons par email sous un délai maximum de 2 heures.</p>
@@ -62,7 +62,7 @@ function Contact() {
 
             </section>
 
-            <div className="contact-map">
+            <div className="contact-map" data-aos="fade-up">
                 <iframe
                     title="Localisation Casablanca Location"
                     src="https://maps.google.com/maps?q=Boulevard%20de%20la%20Corniche%2C%20Casablanca%2C%20Maroc&t=&z=15&ie=UTF8&iwloc=&output=embed"
