@@ -1,0 +1,204 @@
+/* ==========================================================================
+   Page Wrapper
+   ========================================================================== */
+.contact-page {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  padding-bottom: 6rem;
+}
+
+/* ==========================================================================
+   1. Contact Hero / Header
+   ========================================================================== */
+.contact-hero {
+  text-align: center;
+  padding: 5rem 1.5rem 3rem 1.5rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-subtitle {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--secondary); /* Votre couleur or/chaude accent */
+  margin-bottom: 0.75rem;
+}
+
+.contact-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 1rem 0;
+  line-height: 1.2;
+}
+
+.contact-hero p {
+  color: var(--muted-foreground);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   2. Two-Column Desktop Layout
+   ========================================================================== */
+.contact-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr; /* Formulaire légèrement plus large */
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ==========================================================================
+   Left Panel: Info Blocks
+   ========================================================================== */
+.contact-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.info-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--foreground);
+  margin: 0 0 0.75rem 0;
+}
+
+.info-desc {
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Custom Premium Buttons for Info Panel */
+.contact-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #25d366;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-button);
+  width: fit-content;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact-whatsapp-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.contact-phone-link {
+  display: block;
+  margin-top: 1rem;
+  color: var(--foreground);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  transition: color 0.2s ease;
+}
+
+.contact-phone-link:hover {
+  color: var(--primary);
+}
+
+.locations-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.locations-list li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.locations-list strong {
+  color: var(--foreground);
+}
+
+.info-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Right Panel: Form Container Integration
+   ========================================================================== */
+.contact-form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-wrapper-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--foreground);
+  margin: 0 0 0.5rem 0;
+}
+
+.form-wrapper-header p {
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Overriding default ContactForm standalone component shell to fit layout perfectly */
+.contact-form-panel #ContactForm {
+  padding: 0 !important; /* Removes inner full-page container spaces */
+}
+
+.contact-form-panel .form {
+  box-shadow: 0 20px 40px rgba(31, 26, 23, 0.06) !important; /* Soft premium shadow definition */
+}
+
+.contact-map {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  padding: 40px 125px;
+}
+
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  border-radius: 15px;
+}
+
+/* ==========================================================================
+   Responsive Viewports Controls
+   ========================================================================== */
+@media screen and (max-width: 992px) {
+  .contact-container {
+    grid-template-columns: 1fr; /* Stacks column boxes cleanly on tables/phones */
+    gap: 3.5rem;
+  }
+
+  .contact-hero {
+    padding: 3.5rem 1.5rem 2rem 1.5rem;
+  }
+
+  .contact-map {
+    padding: 40px 40px;
+  }
+}

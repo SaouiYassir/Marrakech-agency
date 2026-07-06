@@ -180,11 +180,11 @@ function Home() {
                     <p>Profitez de votre voyage sans vous soucier des distances parcourues.</p>
                 </div>
                 <div className="advantage-item">
-                    <h3><Shield color='#B23A2A' /> Shield Assurance Incluse</h3>
+                    <h3><Shield color='#B23A2A' /> Protection complète incluse</h3>
                     <p>Conduisez l'esprit tranquille grâce à nos garanties complètes adaptées.</p>
                 </div>
                 <div className="advantage-item">
-                    <h3><Handshake color='#B23A2A' /> Support Premium</h3>
+                    <h3><Handshake color='#B23A2A' /> Assistance premium 7j/7</h3>
                     <p>Notre équipe locale vous accompagne à chaque étape de votre road trip.</p>
                 </div>
             </section>
