@@ -1,11 +1,21 @@
 import { Routes, Route } from 'react-router-dom'
-import agency from './Config/Agency.ts'
+import './App.css'
+import Header from './Componenets/Header/Header.jsx'
+import Footer from './Componenets/Footer/Footer.jsx'
+import Home from './Pages/Home/Home.jsx'
+import Catalogue from './Pages/Catalogue/Catalogue.jsx'
+import About from './Pages/About/About.jsx'
+import Contact from './Pages/Contact/Contact.jsx'
 
 function App() {
     return (
         <>
+            <Header />
             <Routes>
-                
+                <Route path='/' element={<Home />} />
+                <Route path='/about' element={<About />} />
+                <Route path='/catalogue' element={<Catalogue />} />
+                <Route path='/contact' element={<Contact />} />
             </Routes>
         </>
     )
