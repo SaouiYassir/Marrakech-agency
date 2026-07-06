@@ -239,6 +239,7 @@
   .booking-widget {
     padding: 1.5rem;
     gap: 1.25rem;
+    transform: scale(0.9);
   }
 
   .booking-widget-row {
@@ -256,5 +257,10 @@
 
   .reviews-grid {
     gap: 2rem;
+  }
+
+  .booking-field select,
+  .booking-field input {
+    width: 95%;
   }
 }
