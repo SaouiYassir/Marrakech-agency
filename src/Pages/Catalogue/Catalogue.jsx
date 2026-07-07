@@ -1,6 +1,7 @@
 import './Catalogue.css'
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import CarCard from '../../Componenets/CarsCard/CarCard';
 
 const FULL_FLEET = [
@@ -60,7 +61,7 @@ function Catalogue({ page }) {
 
   // Filtrage basé sur l'onglet actif
   const filteredCars = useMemo(() => {
-    return activeTab 
+    return activeTab
       ? FULL_FLEET.filter(car => car.category.toLowerCase() === activeTab.toLowerCase())
       : FULL_FLEET;
   }, [activeTab]);
@@ -115,7 +116,7 @@ function Catalogue({ page }) {
     );
 
     window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
-    setSelectedCar(null); 
+    setSelectedCar(null);
   };
 
   const renderBookingModal = () => {
@@ -181,6 +182,12 @@ function Catalogue({ page }) {
   // CASE: CATALOGUE COMPLET
   return (
     <div className="catalogue-page">
+      <Helmet>
+        <title>Notre Flotte de Véhicules | Marrakech Location</title>
+        <meta name="description" content="Découvrez notre catalogue complet de voitures de location à Marrakech : Citadines, berlines confortables, SUV familiaux et utilitaires." />
+        <meta property="og:title" content="Notre Flotte de Véhicules | Marrakech Location" />
+        <meta property="og:description" content="Découvrez notre catalogue complet de voitures de location à Marrakech : Citadines, Berlines et SUV." />
+      </Helmet>
       <section className="catalogue-hero" data-aos="fade-up">
         <span className="catalogue-subtitle">Notre Flotte</span>
         <h1>Choisissez votre prochaine destination</h1>
@@ -220,19 +227,19 @@ function Catalogue({ page }) {
 
         {totalPages > 1 && (
           <div className="pagination-container" data-aos="fade-up">
-            <button 
+            <button
               className="pagination-btn"
               onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
               disabled={currentPage === 1}
             >
               ← Précédent
             </button>
-            
+
             <span className="pagination-info">
               Page <strong>{currentPage}</strong> sur {totalPages}
             </span>
 
-            <button 
+            <button
               className="pagination-btn"
               onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
               disabled={currentPage === totalPages}

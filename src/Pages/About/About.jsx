@@ -1,9 +1,14 @@
 import React from 'react';
 import './About.css';
+import { Helmet } from 'react-helmet-async';
 
 function About() {
   return (
     <div className="conditions-page">
+      <Helmet>
+        <title>À Propos de Nous | Marrakech Location</title>
+        <meta name="description" content="Découvrez l'histoire de notre agence de location de voitures à Marrakech. Notre engagement : transparence, prix bas, assurance incluse et service premium." />
+      </Helmet>
       {/* 1. En-tête de la Page */}
       <section className="conditions-hero" data-aos="fade-up">
         <span className="conditions-subtitle">Transparence Totale</span>
@@ -13,9 +18,9 @@ function About() {
 
       {/* 2. Contenu principal sous forme d'accordéons éditoriaux */}
       <section className="conditions-container">
-        
+
         <div className="accordion-group">
-          
+
           <details className="condition-accordion" open data-aos="fade-up">
             <summary>
               <span className="accordion-num">01</span>

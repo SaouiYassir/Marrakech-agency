@@ -2,6 +2,7 @@ import './Home.css'
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Handshake, Shield, Infinity } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 import agency from '../../Config/Agency.ts';
 import CarCard from '../../Componenets/CarsCard/CarCard';
 import Avis from '../../Componenets/Avis/Avis';
@@ -31,7 +32,7 @@ const sampleReviews = [
         id: 2,
         nom: "Karim Benjelloun",
         stars: 5,
-        comment: "Service exceptionnel ! La Range Rover était d'une propreté impeccable et livrée à l'heure exacte directement à la sortie de l'Aéroport de Casablanca. Équipe professionnelle et arrangeante sur WhatsApp."
+        comment: "Service exceptionnel ! La Range Rover était d'une propreté impeccable et livrée à l'heure exacte directement à la sortie de l'Aéroport de Marrakech. Équipe professionnelle et arrangeante sur WhatsApp."
     },
     {
         id: 3,
@@ -52,7 +53,7 @@ function Home() {
         const lieuLabel = LOCATIONS.find(l => l.value === lieu)?.label || lieu;
 
         const message = encodeURIComponent(
-            `Bonjour Casablanca Location ! Je souhaite réserver une voiture.\n` +
+            `Bonjour Marrakech Location ! Je souhaite réserver une voiture.\n` +
             `- Lieu de prise en charge : ${lieuLabel}\n` +
             `- Date de départ : ${depart || 'À préciser'}\n` +
             `- Date de retour : ${retour || 'À préciser'}` +
@@ -64,6 +65,13 @@ function Home() {
 
     return (
         <div className="home-page">
+            <Helmet>
+                <title>Marrakech Location | Louer une voiture à Marrakech</title>
+                <meta name="description" content="Louez votre voiture à Marrakech au meilleur prix. Kilométrage illimité, livraison gratuite à l'aéroport Mohammed V et assistance WhatsApp 7j/7." />
+                <meta property="og:title" content="Marrakech Location | Louer une voiture à Marrakech" />
+                <meta property="og:description" content="Louez votre voiture à Marrakech au meilleur prix. Kilométrage illimité, livraison à l'aéroport." />
+                <meta property="og:type" content="website" />
+            </Helmet>
             {/* 1. HERO & RESERVATION ENGINE */}
             <section className="hero-section">
                 {/* Animation d'apparition en douceur pour tout le bloc d'en-tête */}

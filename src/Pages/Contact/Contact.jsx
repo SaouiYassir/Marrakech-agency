@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import ContactForm from '../../Componenets/Form/ContactForm.jsx'; // Votre formulaire stylisé
 import './Contact.css';
 import agency from '../../Config/Agency.js';
@@ -6,6 +7,10 @@ import agency from '../../Config/Agency.js';
 function Contact() {
     return (
         <div className="contact-page">
+            <Helmet>
+                <title>Contactez-nous | Marrakech Location</title>
+                <meta name="description" content="Une question ou besoin d'un devis personnalisé ? Contactez notre agence par formulaire, téléphone ou directement via notre assistance WhatsApp." />
+            </Helmet>
             {/* 1. En-tête Éditorial */}
             <section className="contact-hero" data-aos="fade-up">
                 <span className="contact-subtitle">Disponibles 24/7</span>
