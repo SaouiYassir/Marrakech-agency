@@ -219,7 +219,7 @@ function Catalogue({ page }) {
         </div>
 
         {totalPages > 1 && (
-          <div className="pagination-container">
+          <div className="pagination-container" data-aos="fade-up">
             <button 
               className="pagination-btn"
               onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
