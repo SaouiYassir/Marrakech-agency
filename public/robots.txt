@@ -6,4 +6,4 @@ Disallow: /package-lock.json
 
 Allow: /
 
-Sitemap: https://location-var1.vercel.app/sitemap.xml
+Sitemap: https://marrakech-agency.vercel.app/sitemap.xml
