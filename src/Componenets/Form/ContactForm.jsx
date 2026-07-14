@@ -2,6 +2,10 @@ import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import './ContactForm.css';
 
+const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
 const ContactForm = () => {
   const form = useRef();
   const [status, setStatus] = useState('');
@@ -11,10 +15,10 @@ const ContactForm = () => {
     setStatus('pending');
 
     emailjs.sendForm(
-      'service_t3kgw2g',
-      'template_5s7byy3',
+      serviceId,
+      templateId,
       form.current,
-      'shAkDUqexRq2d1Kz2'
+      publicKey
     )
     .then(() => {
         setStatus('success');
