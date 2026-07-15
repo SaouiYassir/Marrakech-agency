@@ -6,20 +6,6 @@ import agency from '../../Config/Agency.ts';
 import Avis from '../../Componenets/Avis/Avis';
 import Catalogue from '../../Pages/Catalogue/Catalogue.jsx'
 
-const LOCATIONS = [
-    { value: "aeroport", label: "Aéroport Mohammed V" },
-    { value: "agence", label: "Agence Casa-Ville" },
-    { value: "hotel", label: "Livraison hôtel" },
-];
-
-const CATEGORIES = [
-    { value: "", label: "Toutes catégories" },
-    { value: "Économique", label: "Économique" },
-    { value: "Berline", label: "Berline" },
-    { value: "SUV", label: "SUV" },
-    { value: "Utilitaire", label: "Utilitaire" },
-];
-
 const sampleReviews = [
     { id: 1, nom: "Thomas K.", stars: 5, comment: "Voiture impeccable livrée directement à notre hôtel. Service client très réactif via WhatsApp." },
     {
@@ -37,114 +23,65 @@ const sampleReviews = [
 ];
 
 function Home() {
-    const [lieu, setLieu] = useState(LOCATIONS[0].value);
-    const [depart, setDepart] = useState("");
-    const [retour, setRetour] = useState("");
-    const [categorie, setCategorie] = useState("");
-
     const openWhatsapp = () => {
         const phoneNumber = agency.whatsapp;
-        const lieuLabel = LOCATIONS.find(l => l.value === lieu)?.label || lieu;
-
         const message = encodeURIComponent(
-            `Bonjour Marrakech Location ! Je souhaite réserver une voiture.\n` +
-            `- Lieu de prise en charge : ${lieuLabel}\n` +
-            `- Date de départ : ${depart || 'À préciser'}\n` +
-            `- Date de retour : ${retour || 'À préciser'}` +
-            (categorie ? `\n- Catégorie souhaitée : ${categorie}` : '')
+            `Bonjour Marrakech Location ! Je souhaite obtenir des informations pour louer un véhicule.`
         );
-
         window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
+    };
+
+    // Helper to scroll smoothly to the fleet catalog section
+    const scrollToCatalog = () => {
+        const catalogSection = document.getElementById('fleet-preview');
+        if (catalogSection) {
+            catalogSection.scrollIntoView({ behavior: 'smooth' });
+        }
     };
 
     return (
         <div className="home-page">
             <Helmet>
                 <title>Marrakech Location | Louer une voiture à Marrakech</title>
-                <meta name="description" content="Louez votre voiture à Marrakech au meilleur prix. Kilométrage illimité, livraison gratuite à l'aéroport Mohammed V et assistance WhatsApp 7j/7." />
+                <meta name="description" content="Louez votre voiture à Marrakech au meilleur prix. Kilométrage illimité, livraison gratuite à l'aéroport et assistance WhatsApp 7j/7." />
                 <meta property="og:title" content="Marrakech Location | Louer une voiture à Marrakech" />
                 <meta property="og:description" content="Louez votre voiture à Marrakech au meilleur prix. Kilométrage illimité, livraison à l'aéroport." />
                 <meta property="og:type" content="website" />
             </Helmet>
-            {/* 1. HERO & RESERVATION ENGINE */}
+
+            {/* 1. CLEAN HERO SECTION */}
             <section className="hero-section">
-                {/* Animation d'apparition en douceur pour tout le bloc d'en-tête */}
                 <div className="hero-content">
                     <h1>Louez plus qu'une voiture, choisissez une expérience.</h1>
+                    
+                    <p className="hero-subtitle">
+                        Profitez d'un service de location premium à Marrakech. Kilométrage illimité, livraison gratuite à l'aéroport et assistance WhatsApp réactive 7j/7.
+                    </p>
 
-                    <div className="booking-widget" >
-                        <div className="booking-widget-row">
-                            <div className="booking-field">
-                                <label htmlFor="hero-lieu">Lieu de prise en charge</label>
-                                <select
-                                    id="hero-lieu"
-                                    value={lieu}
-                                    onChange={(e) => setLieu(e.target.value)}
-                                >
-                                    {LOCATIONS.map(l => (
-                                        <option key={l.value} value={l.value}>{l.label}</option>
-                                    ))}
-                                </select>
-                            </div>
-
-                            <div className="booking-field">
-                                <label htmlFor="hero-categorie">Catégorie</label>
-                                <select
-                                    id="hero-categorie"
-                                    value={categorie}
-                                    onChange={(e) => setCategorie(e.target.value)}
-                                >
-                                    {CATEGORIES.map(c => (
-                                        <option key={c.value} value={c.value}>{c.label}</option>
-                                    ))}
-                                </select>
-                            </div>
-                        </div>
-
-                        <div className="booking-widget-row">
-                            <div className="booking-field">
-                                <label htmlFor="hero-depart">Date de départ</label>
-                                <input
-                                    id="hero-depart"
-                                    type="datetime-local"
-                                    value={depart}
-                                    onChange={(e) => setDepart(e.target.value)}
-                                />
-                            </div>
-
-                            <div className="booking-field">
-                                <label htmlFor="hero-retour">Date de retour</label>
-                                <input
-                                    id="hero-retour"
-                                    type="datetime-local"
-                                    value={retour}
-                                    onChange={(e) => setRetour(e.target.value)}
-                                />
-                            </div>
-                        </div>
-
-                        <button className="booking-cta">
-                            Voir les voitures disponibles
+                    <div className="hero-cta-group">
+                        <button className="hero-cta-primary" onClick={scrollToCatalog}>
+                            Découvrir la flotte
                         </button>
-
-                        <button className="booking-whatsapp-link" onClick={openWhatsapp}>
+                        <button className="hero-cta-whatsapp" onClick={openWhatsapp}>
                             <i className="bi bi-whatsapp"></i>
-                            Réserver directement via WhatsApp
+                            Réserver via WhatsApp
                         </button>
+                    </div>
 
-                        <div className="hero-trust-badges">
-                            <span className="badge-item"><span className="checkmark">✓</span> Livraison à l’aéroport</span>
-                            <span className="badge-divider">·</span>
-                            <span className="badge-item"><span className="checkmark">✓</span> Assurance incluse</span>
-                            <span className="badge-divider">·</span>
-                            <span className="badge-item"><span className="checkmark">✓</span> Assistance WhatsApp 7j/7</span>
-                        </div>
+                    <div className="hero-trust-badges">
+                        <span className="badge-item"><span className="checkmark">✓</span> Livraison à l’aéroport</span>
+                        <span className="badge-divider">·</span>
+                        <span className="badge-item"><span className="checkmark">✓</span> Assurance incluse</span>
+                        <span className="badge-divider">·</span>
+                        <span className="badge-item"><span className="checkmark">✓</span> Assistance WhatsApp 7j/7</span>
                     </div>
                 </div>
             </section>
 
             {/* 2. FLEET PREVIEW SECTION */}
-            <Catalogue page={false} />
+            <div id="fleet-preview">
+                <Catalogue page={false} />
+            </div>
 
             {/* 3. REVIEWS SECTION */}
             <section className="reviews-section">
@@ -160,17 +97,14 @@ function Home() {
 
             {/* 4. PREMIUM ADVANTAGES */}
             <section className="advantages-section">
-                {/* Avantage 1 : Glisse depuis la gauche */}
                 <div className="advantage-item">
                     <h3><InfinityIcon color='#B23A2A' /> Kilométrage Illimité</h3>
                     <p>Profitez de votre voyage sans vous soucier des distances parcourues.</p>
                 </div>
-                {/* Avantage 2 : Monte depuis le bas */}
                 <div className="advantage-item">
                     <h3><Shield color='#B23A2A' /> Protection complète incluse</h3>
                     <p>Conduisez l'esprit tranquille grâce à nos garanties complètes adaptées.</p>
                 </div>
-                {/* Avantage 3 : Glisse depuis la droite */}
                 <div className="advantage-item">
                     <h3><Handshake color='#B23A2A' /> Assistance premium 7j/7</h3>
                     <p>Notre équipe locale vous accompagne à chaque étape de votre road trip.</p>
