@@ -1,4 +1,3 @@
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import ContactForm from '../../Componenets/Form/ContactForm.jsx'; // Votre formulaire stylisé
 import './Contact.css';

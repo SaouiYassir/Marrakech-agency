@@ -1,4 +1,3 @@
-import React from 'react';
 import { UsersRound, Luggage, Joystick } from 'lucide-react';
 import './CarCard.css';
 

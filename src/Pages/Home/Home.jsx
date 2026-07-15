@@ -1,16 +1,10 @@
 import './Home.css'
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Handshake, Shield, Infinity } from 'lucide-react';
+import { Handshake, Shield, InfinityIcon } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 import agency from '../../Config/Agency.ts';
-import CarCard from '../../Componenets/CarsCard/CarCard';
 import Avis from '../../Componenets/Avis/Avis';
 import Catalogue from '../../Pages/Catalogue/Catalogue.jsx'
-
-const fleet = [
-    { id: 1, name: "Range Rover Evoque", category: "SUV de luxe", transmission: "Auto", seats: 5, luggage: "3 Bagages", price: 85, image: "https://images.unsplash.com/photo-1604395924490-a3a18bb7193e?q=80&w=1002&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" }
-];
 
 const LOCATIONS = [
     { value: "aeroport", label: "Aéroport Mohammed V" },
@@ -155,7 +149,7 @@ function Home() {
             {/* 3. REVIEWS SECTION */}
             <section className="reviews-section">
                 <div className="reviews-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-                    {sampleReviews.map((review, index) => (
+                    {sampleReviews.map((review) => (
                         <Avis 
                             key={review.id} 
                             {...review}
@@ -168,7 +162,7 @@ function Home() {
             <section className="advantages-section">
                 {/* Avantage 1 : Glisse depuis la gauche */}
                 <div className="advantage-item" data-aos="fade-up">
-                    <h3><Infinity color='#B23A2A' /> Kilométrage Illimité</h3>
+                    <h3><InfinityIcon color='#B23A2A' /> Kilométrage Illimité</h3>
                     <p>Profitez de votre voyage sans vous soucier des distances parcourues.</p>
                 </div>
                 {/* Avantage 2 : Monte depuis le bas */}

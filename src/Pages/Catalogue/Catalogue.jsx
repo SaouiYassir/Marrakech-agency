@@ -1,5 +1,5 @@
 import './Catalogue.css'
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useRef } from 'react'; // 💡 Removed unused useEffect
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import CarCard from '../../Componenets/CarsCard/CarCard';
@@ -65,14 +65,6 @@ function Catalogue({ page }) {
       ? FULL_FLEET.filter(car => car.category.toLowerCase() === activeTab.toLowerCase())
       : FULL_FLEET;
   }, [activeTab]);
-
-  // Réinitialiser la page à 1 si l'onglet change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeTab]);
-
-  // --- SUPPRESSION DE L'ANCIEN USEEFFECT DE SCROLL INTEMPESTIF ---
-  // On gère désormais le scroll manuellement et uniquement là où c'est nécessaire.
 
   // Nouvelle fonction pour gérer le changement de page de la pagination + Scroll ciblé
   const handlePageChange = (newPage) => {
@@ -201,7 +193,10 @@ function Catalogue({ page }) {
             <button
               key={tab.id}
               className={`filter-tab ${activeTab === tab.value ? 'active' : ''}`}
-              onClick={() => setActiveTab(tab.value)}
+              onClick={() => {
+                setActiveTab(tab.value);
+                setCurrentPage(1); // 💡 State batched here directly on user interaction!
+              }}
             >
               {tab.label}
             </button>
@@ -220,7 +215,7 @@ function Catalogue({ page }) {
           ) : (
             <div className="catalogue-empty">
               <h3>Aucun véhicule disponible</h3>
-              <p>Nous n'avons pas de modèle correspondant à cette catégorie pour le moment.</p>
+              <p>We do not have any models matching this category at the moment.</p>
             </div>
           )}
         </div>

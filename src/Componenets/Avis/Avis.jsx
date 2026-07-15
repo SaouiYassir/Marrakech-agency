@@ -1,4 +1,3 @@
-import React from 'react';
 import './Avis.css';
 
 function Avis({ nom, comment, stars }) {
