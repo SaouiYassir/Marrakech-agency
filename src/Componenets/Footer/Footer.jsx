@@ -6,7 +6,7 @@ function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="main-footer" data-aos="fade-up">
+        <footer className="main-footer">
             <div className="footer-container">
                 {/* Brand / Logo Column */}
                 <div className="footer-brand">

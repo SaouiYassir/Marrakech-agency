@@ -151,16 +151,16 @@ function Catalogue({ page }) {
     return (
       <>
         <section className="fleet-section">
-          <div className="section-header" data-aos="fade-up">
+          <div className="section-header" >
             <h2>Véhicules À La Une</h2>
             <p>Une sélection de nos véhicules les plus demandés pour arpenter la ville ocre.</p>
           </div>
           <div className="fleet-grid">
             {FULL_FLEET.slice(0, 3).map((car) => (
-              <CarCard key={car.id} {...car} onBook={() => setSelectedCar(car)} data-aos="fade-up" />
+              <CarCard key={car.id} {...car} onBook={() => setSelectedCar(car)}  />
             ))}
           </div>
-          <div className="catalogue-cta-container" data-aos="fade-up">
+          <div className="catalogue-cta-container" >
             <Link to='/catalogue' onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })} className="btn-link-editorial">
               Voir Tout Le Catalogue →
             </Link>
@@ -180,7 +180,7 @@ function Catalogue({ page }) {
         <meta property="og:title" content="Notre Flotte de Véhicules | Marrakech Location" />
         <meta property="og:description" content="Découvrez notre catalogue complet de voitures de location à Marrakech : Citadines, Berlines et SUV." />
       </Helmet>
-      <section className="catalogue-hero" data-aos="fade-up">
+      <section className="catalogue-hero" >
         <span className="catalogue-subtitle">Notre Flotte</span>
         <h1>Choisissez votre prochaine destination</h1>
         <p>Des citadines agiles pour la ville aux SUV premium pour vos escapades, trouvez le véhicule idéal.</p>
@@ -188,7 +188,7 @@ function Catalogue({ page }) {
 
       {/* Point d'ancrage pour le défilement automatique */}
       <div ref={listTopRef} className="catalogue-filters-bar">
-        <div className="tabs-container" data-aos="fade-up">
+        <div className="tabs-container" >
           {FILTER_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -209,7 +209,7 @@ function Catalogue({ page }) {
           {displayedCars.length > 0 ? (
             displayedCars.map((car) => (
               <div key={car.id} className="catalogue-card-wrapper">
-                <CarCard {...car} onBook={() => setSelectedCar(car)} data-aos="fade-up" />
+                <CarCard {...car} onBook={() => setSelectedCar(car)}  />
               </div>
             ))
           ) : (
@@ -221,7 +221,7 @@ function Catalogue({ page }) {
         </div>
 
         {totalPages > 1 && (
-          <div className="pagination-container" data-aos="fade-up">
+          <div className="pagination-container" >
             <button
               className="pagination-btn"
               onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}

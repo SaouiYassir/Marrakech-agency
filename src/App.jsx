@@ -7,16 +7,8 @@ import Home from './Pages/Home/Home.jsx'
 import Catalogue from './Pages/Catalogue/Catalogue.jsx'
 import About from './Pages/About/About.jsx'
 import Contact from './Pages/Contact/Contact.jsx'
-import AOS from 'aos';
-import 'aos/dist/aos.css';
 
 function App() {
-    useEffect(() => {
-        AOS.init({
-            duration: 1000, // Durée globale des animations (en ms)
-            once: true,     // L'animation ne se joue qu'une seule fois au défilement
-        });
-    }, []);
 
     return (
         <>

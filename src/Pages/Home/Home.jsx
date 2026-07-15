@@ -70,9 +70,9 @@ function Home() {
             <section className="hero-section">
                 {/* Animation d'apparition en douceur pour tout le bloc d'en-tête */}
                 <div className="hero-content">
-                    <h1 data-aos="fade-up" data-aos-duration="500">Louez plus qu'une voiture, choisissez une expérience.</h1>
+                    <h1>Louez plus qu'une voiture, choisissez une expérience.</h1>
 
-                    <div className="booking-widget" data-aos="fade-up" data-aos-duration="1500">
+                    <div className="booking-widget" >
                         <div className="booking-widget-row">
                             <div className="booking-field">
                                 <label htmlFor="hero-lieu">Lieu de prise en charge</label>
@@ -161,17 +161,17 @@ function Home() {
             {/* 4. PREMIUM ADVANTAGES */}
             <section className="advantages-section">
                 {/* Avantage 1 : Glisse depuis la gauche */}
-                <div className="advantage-item" data-aos="fade-up">
+                <div className="advantage-item">
                     <h3><InfinityIcon color='#B23A2A' /> Kilométrage Illimité</h3>
                     <p>Profitez de votre voyage sans vous soucier des distances parcourues.</p>
                 </div>
                 {/* Avantage 2 : Monte depuis le bas */}
-                <div className="advantage-item" data-aos="fade-up">
+                <div className="advantage-item">
                     <h3><Shield color='#B23A2A' /> Protection complète incluse</h3>
                     <p>Conduisez l'esprit tranquille grâce à nos garanties complètes adaptées.</p>
                 </div>
                 {/* Avantage 3 : Glisse depuis la droite */}
-                <div className="advantage-item" data-aos="fade-up">
+                <div className="advantage-item">
                     <h3><Handshake color='#B23A2A' /> Assistance premium 7j/7</h3>
                     <p>Notre équipe locale vous accompagne à chaque étape de votre road trip.</p>
                 </div>

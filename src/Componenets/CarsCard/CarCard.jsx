@@ -2,9 +2,9 @@ import { UsersRound, Luggage, Joystick } from 'lucide-react';
 import './CarCard.css';
 
 // Ajout de "...aosProps" pour intercepter n'importe quel attribut data-aos-* passé depuis le parent
-function CarCard({ image, name, category, transmission, seats, luggage, price, onBook, ...aosProps }) {
+function CarCard({ image, name, category, transmission, seats, luggage, price, onBook }) {
   return (
-    <div className="car-card" {...aosProps}>
+    <div className="car-card">
       {/* Visual Container */}
       <div className="car-image-wrapper">
         <img src={image} alt={name} loading="lazy" />
