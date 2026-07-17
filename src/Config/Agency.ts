@@ -1,50 +1,30 @@
 const agency = {
-  name: "Marrakech Location",
-  tagline: "Louez votre voiture en toute simplicité",
+  name: 'Marrakech Location',
+  tagline: 'Votre voiture, livrée où vous en avez besoin à Marrakech.',
 
-  phone: "+212 XXX XXX XXX",
-  whatsapp: "212XXXXXXXXX", // no + or spaces, used in wa.me links
-  email: "contact@marrakechlocation.ma",
+  phone: '+212 601 109 965',
+  phoneHref: '+212601109965',
+  whatsapp: '212601109965',
+  email: 'contact@marrakechlocation.ma',
 
   address: {
-    street: "Adresse de l'agence",
-    city: "Marrakech",
-    country: "Maroc",
-    mapEmbedUrl: "https://www.google.com/maps/embed?...", // your corrected Casablanca embed
+    city: 'Marrakech',
+    country: 'Maroc',
+    mapEmbedUrl:
+      'https://maps.google.com/maps?q=Marrakech%2C%20Maroc&t=&z=12&ie=UTF8&iwloc=&output=embed',
   },
 
-  hours: "Lun - Sam : 8h - 20h",
-
-  socials: {
-    instagram: "https://instagram.com/...",
-    facebook: "https://facebook.com/...",
-    tiktok: "https://tiktok.com/@...",
-  },
+  hours: 'Réservation, livraison et assistance 7j/7',
 
   legal: {
-    licenseNumber: "N° XXXXX",
-    minAge: 21,
-    minLicenseYears: 1,
-    cancellationPolicy: "Annulation gratuite jusqu'à 48h avant la prise en charge.",
-    paymentNote: "Aucun prépaiement — paiement à la prise en charge (espèces ou carte).",
+    minAge: 23,
+    premiumMinAge: 25,
+    minLicenseYears: 2,
+    cancellationPolicy:
+      'Annulation gratuite jusqu’à 48 heures avant la prise en charge.',
+    paymentNote:
+      'Le mode de paiement et la caution sont confirmés avec votre devis.',
   },
-
-  whatsappMessageTemplate: ({ car, pickupDate, pickupLocation, returnDate, name, phone, notes }: {
-    car: string;
-    pickupDate: string;
-    pickupLocation: string;
-    returnDate: string;
-    name: string;
-    phone: string;
-    notes?: string; // Optional if notes can be undefined or empty
-  }) => 
-`Bonjour ${agency.name}, je souhaite réserver :
-- Voiture : ${car}
-- Prise en charge : ${pickupDate} à ${pickupLocation}
-- Retour : ${returnDate}
-- Nom : ${name}
-- Téléphone : ${phone}
-Notes : ${notes || "-"}`,
 };
 
 export default agency;

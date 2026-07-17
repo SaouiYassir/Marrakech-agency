@@ -1,49 +1,90 @@
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
-import './Header.css'
-import agency from '../../Config/Agency'
+import { useEffect, useRef, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import './Header.css';
+import agency from '../../Config/Agency';
+
+const NAV_ITEMS = [
+  { to: '/', label: 'Accueil', end: true },
+  { to: '/catalogue', label: 'Catalogue' },
+  { to: '/about', label: 'Infos & conditions' },
+  { to: '/contact', label: 'Contact' },
+];
 
 function Header() {
+  const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef(null);
 
-    const [isOpen, setIsOpen] = useState(false);
-
-    const toggleMenu = () => {
-        setIsOpen(!isOpen);
+  useEffect(() => {
+    const handleEscape = (event) => {
+      if (event.key !== 'Escape' || !isOpen) return;
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
     };
 
-    const handleLinkClick = () => {
-        setIsOpen(false);
-        window.scrollTo({
-            top: 0,
-            left: 0,
-            behavior: 'smooth'
-        });
-    };
+    document.addEventListener('keydown', handleEscape);
 
-    return (
-        <header>
-            <div className="logo" onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })}>{agency.name}</div>
-            <nav className="nav-links">
-                <Link to="/" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Acceuil</Link>
-                <Link to="/catalogue" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Catalogue</Link>
-                <Link to="/about" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Infos & Conditions</Link>
-                <Link to="/contact" onClick={() => window.scrollTo({top: 0, left: 0, behavior: 'smooth'})}>Contact</Link>
-            </nav>
-            <div className="header-actions">
-                <div className={`hamburger ${isOpen ? 'active' : ''}`} onClick={toggleMenu}>
-                    <span className="bar"></span>
-                    <span className="bar"></span>
-                    <span className="bar"></span>
-                </div>
-            </div>
-            <nav className={`nav ${isOpen ? 'active' : ''}`}>
-                <Link to="/" onClick={handleLinkClick}>Acceuil</Link>
-                <Link to="/catalogue" onClick={handleLinkClick}>Catalogue</Link>
-                <Link to="/about" onClick={handleLinkClick}>Infos & Conditions</Link>
-                <Link to="/contact" onClick={handleLinkClick}>Contact</Link>         
-            </nav>
-        </header>
-    )
+    return () => {
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [isOpen]);
+
+  const closeMenu = () => setIsOpen(false);
+
+  const renderNavLink = ({ to, label, end = false }) => (
+    <NavLink
+      key={to}
+      to={to}
+      end={end}
+      className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+      onClick={closeMenu}
+    >
+      {label}
+    </NavLink>
+  );
+
+  return (
+    <header className="site-header">
+      <div className="site-header__inner">
+        <Link className="site-logo" to="/" aria-label={`${agency.name}, accueil`}>
+          <span>Marrakech</span>
+          <span>Location</span>
+        </Link>
+
+        <nav className="desktop-nav" aria-label="Navigation principale">
+          {NAV_ITEMS.map(renderNavLink)}
+        </nav>
+
+        <button
+          ref={menuButtonRef}
+          type="button"
+          className="menu-toggle"
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+          aria-label={isOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+
+        <nav
+          id="mobile-navigation"
+          className={`mobile-nav${isOpen ? ' is-open' : ''}`}
+          aria-label="Navigation mobile"
+        >
+          <div className="mobile-nav__links">{NAV_ITEMS.map(renderNavLink)}</div>
+
+          <a
+            className="mobile-nav__contact"
+            href={`tel:${agency.phoneHref}`}
+            onClick={closeMenu}
+          >
+            Appeler le {agency.phone}
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
 }
 
-export default Header
+export default Header;

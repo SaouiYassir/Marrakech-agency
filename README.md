@@ -1,16 +1,30 @@
-# React + Vite
+# Marrakech Location
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Site vitrine de location de voitures à Marrakech, construit avec React, Vite et React Router.
 
-Currently, two official plugins are available:
+## Développement local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+## Vérification
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run lint
+npm run build
+```
 
-## Expanding the ESLint configuration
+## Configuration du formulaire
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Créer un fichier `.env.local` et renseigner les identifiants EmailJS :
+
+```text
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+Les coordonnées publiques de l’agence se trouvent dans `src/Config/Agency.ts`.
+Si EmailJS n’est pas configuré, le formulaire prépare automatiquement la demande dans WhatsApp.

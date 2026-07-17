@@ -1,23 +1,118 @@
 :root {
-  --background: #FAF6EF;
-  --foreground: #1F1A17;
-  --primary: #B23A2A;
-  --primary-foreground: #FAF6EF;
-  --secondary: #D89A2E;
-  --accent: #3F5D45;
-  --muted: #EFE6D6;
-  --muted-foreground: #6B5E52;
-  --border: #E2D6C1;
+  --background: #faf6ef;
+  --surface: #ffffff;
+  --foreground: #1f1a17;
+  --primary: #a83628;
+  --primary-hover: #872a20;
+  --primary-foreground: #fffaf5;
+  --secondary: #895505;
+  --accent: #3f5d45;
+  --muted: #efe6d6;
+  --muted-foreground: #65584d;
+  --border: #d9ccb8;
+  --focus-ring: #2f6fed;
 
-  --font-display: 'Fraunces', serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  --radius-card: 16px;
-  --radius-button: 12px;
-  --radius-image: 20px;
+  --radius-card: 1rem;
+  --radius-button: 0.625rem;
+  --radius-image: 1rem;
   --radius-pill: 999px;
+  --content-width: 75rem;
+  --header-height: 4.75rem;
+
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+  min-width: 20rem;
+  background: var(--background);
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  min-width: 20rem;
+  min-height: 100dvh;
+  margin: 0;
+  color: var(--foreground);
+  background: var(--background);
+  line-height: 1.5;
+}
+
+body.booking-dialog-open {
+  overflow: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a,
+button,
+input,
+textarea,
+summary {
+  outline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+}
+
+::selection {
+  color: var(--foreground);
+  background: #f2c6bc;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

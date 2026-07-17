@@ -1,85 +1,112 @@
+import { Clock3, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
-import ContactForm from '../../Componenets/Form/ContactForm.jsx'; // Votre formulaire stylisé
+import ContactForm from '../../Componenets/Form/ContactForm.jsx';
 import './Contact.css';
-import agency from '../../Config/Agency.js';
+import agency from '../../Config/Agency';
 
 function Contact() {
-    return (
-        <div className="contact-page">
-            <Helmet>
-                <title>Contactez-nous | Marrakech Location</title>
-                <meta name="description" content="Une question ou besoin d'un devis personnalisé ? Contactez notre agence par formulaire, téléphone ou directement via notre assistance WhatsApp." />
-            </Helmet>
-            {/* 1. En-tête Éditorial */}
-            <section className="contact-hero" >
-                <span className="contact-subtitle">Disponibles 24/7</span>
-                <h1>Créons ensemble votre prochain voyage</h1>
-                <p>Une question ? Une demande spécifique pour un véhicule de prestige ? Notre équipe est à votre entière disposition.</p>
-            </section>
+  const whatsappUrl = `https://wa.me/${agency.whatsapp}?text=${encodeURIComponent(
+    'Bonjour, je souhaite obtenir des informations pour une location de voiture à Marrakech.',
+  )}`;
 
-            {/* 2. Section Principale en deux colonnes */}
-            <section className="contact-container">
+  return (
+    <div className="contact-page">
+      <Helmet>
+        <title>Contact et devis | Marrakech Location</title>
+        <meta
+          name="description"
+          content="Demandez un devis de location de voiture à Marrakech par formulaire, téléphone ou WhatsApp."
+        />
+        <link rel="canonical" href="https://marrakech-agency.vercel.app/contact" />
+      </Helmet>
 
-                {/* Colonne Gauche : Infos Premium */}
-                <div className="contact-info-panel">
-                    <div className="info-block">
-                        <h3>Assistance Immédiate</h3>
-                        <p className="info-desc">Pour une réservation urgente ou une modification de dernière minute :</p>
-                        <a href="https://wa.me/212601109965" target="_blank" rel="noopener noreferrer" className="contact-whatsapp-btn">
-                            <i className="bi bi-whatsapp"></i> Échanger sur WhatsApp
-                        </a>
-                        <a href="tel:+212601109965" className="contact-phone-link">
-                            <i className="bi bi-telephone-fill" ></i> {agency.phone}
-                        </a>
-                    </div>
+      <header className="contact-hero">
+        <p className="contact-subtitle">Disponibles 7j/7</p>
+        <h1>Préparons votre location à Marrakech</h1>
+        <p>
+          Indiquez vos dates et le véhicule souhaité. Notre équipe vous confirme la disponibilité,
+          le tarif et les modalités de livraison.
+        </p>
+      </header>
 
-                    <hr className="info-divider" />
+      <section className="contact-container" aria-labelledby="contact-options-title">
+        <h2 id="contact-options-title" className="sr-only">Moyens de contact</h2>
 
-                    <div className="info-block">
-                        <h3>Nos Points de Retrait</h3>
-                        <ul className="locations-list">
-                            <li>
-                                <strong>Casablanca :</strong> Aéroport International Mohammed V & Agence Centre-Ville.
-                            </li>
-                            <li>
-                                <strong>Marrakech :</strong> Aéroport Marrakech-Ménara & Livraison sur-mesure à votre Riad/Hôtel.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <hr className="info-divider" />
-
-                    <div className="info-block">
-                        <h3>Horaires</h3>
-                        <p>Notre service de livraison et de récupération des clés fonctionne <strong>7j/7, de jour comme de nuit</strong>, en fonction de vos horaires de vol.</p>
-                    </div>
-                </div>
-
-                {/* Colonne Droite : Le Formulaire en ligne */}
-                <div className="contact-form-panel">
-                    <div className="form-wrapper-header">
-                        <h3>Envoyer un message</h3>
-                        <p>Nous vous répondons par email sous un délai maximum de 2 heures.</p>
-                    </div>
-                    <ContactForm />
-                </div>
-
-            </section>
-
-            <div className="contact-map" >
-                <iframe
-                    title="Localisation Casablanca Location"
-                    src="https://maps.google.com/maps?q=Boulevard%20de%20la%20Corniche%2C%20Casablanca%2C%20Maroc&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                    width="100%"
-                    height="350"
-                    style={{ border: 0 }}
-                    allowFullScreen={true}
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                ></iframe>
+        <aside className="contact-info-panel" aria-label="Coordonnées de l’agence">
+          <div className="info-block">
+            <MessageCircle aria-hidden="true" />
+            <div>
+              <h2>Réponse rapide</h2>
+              <p>Pour une demande urgente ou une modification de dernière minute.</p>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-whatsapp-btn"
+              >
+                Échanger sur WhatsApp
+                <span className="sr-only">, ouvre un nouvel onglet</span>
+              </a>
             </div>
+          </div>
+
+          <div className="info-block">
+            <Phone aria-hidden="true" />
+            <div>
+              <h2>Téléphone</h2>
+              <p>Appelez-nous pour vérifier immédiatement une disponibilité.</p>
+              <a href={`tel:${agency.phoneHref}`} className="contact-phone-link">
+                {agency.phone}
+              </a>
+            </div>
+          </div>
+
+          <div className="info-block">
+            <MapPin aria-hidden="true" />
+            <div>
+              <h2>Livraison à Marrakech</h2>
+              <p>Aéroport Marrakech-Ménara, riad, hôtel ou adresse convenue lors de la réservation.</p>
+            </div>
+          </div>
+
+          <div className="info-block">
+            <Clock3 aria-hidden="true" />
+            <div>
+              <h2>Horaires</h2>
+              <p>{agency.hours}. Les horaires de remise des clés sont convenus selon votre arrivée.</p>
+            </div>
+          </div>
+        </aside>
+
+        <div className="contact-form-panel">
+          <div className="form-wrapper-header">
+            <p className="contact-form-kicker">Demande de devis</p>
+            <h2>Envoyer un message</h2>
+            <p>Nous revenons vers vous avec les informations nécessaires à votre réservation.</p>
+          </div>
+          <ContactForm />
         </div>
-    );
+      </section>
+
+      <section className="contact-map-section" aria-labelledby="contact-map-title">
+        <div className="contact-map-heading">
+          <p className="contact-subtitle">Zone de service</p>
+          <h2 id="contact-map-title">Marrakech et ses environs</h2>
+        </div>
+        <div className="contact-map">
+          <iframe
+            title="Carte de la zone de service à Marrakech"
+            src={agency.address.mapEmbedUrl}
+            width="600"
+            height="400"
+            allowFullScreen
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+      </section>
+    </div>
+  );
 }
 
 export default Contact;

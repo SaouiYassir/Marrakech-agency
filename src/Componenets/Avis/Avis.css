@@ -1,91 +1,72 @@
-/* ==========================================================================
-   Avis Card Layout Container
-   ========================================================================== */
-.avis-card {
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 2.5rem 2rem 2rem 2rem;
+.review-card {
   position: relative;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 2rem 1.5rem 1.5rem;
   display: flex;
   flex-direction: column;
-  max-width: 360px;
-  margin: 0 auto;
-  box-shadow: 0 10px 25px rgba(31, 26, 23, 0.03);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
 }
 
-.avis-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 32px rgba(31, 26, 23, 0.06);
-}
-
-/* Elegant editorial oversized quotation accent */
-.quote-mark {
+.review-card__quote {
   position: absolute;
-  top: -10px;
-  left: 20px;
+  top: -0.65rem;
+  left: 1.15rem;
+  color: var(--muted);
   font-family: var(--font-display);
   font-size: 5rem;
-  color: var(--muted);
   line-height: 1;
-  user-select: none;
   pointer-events: none;
+  user-select: none;
 }
 
-/* ==========================================================================
-   Stars Display Rating Alignment
-   ========================================================================== */
-.avis-stars {
-  display: flex;
-  gap: 2px;
-  font-size: 1.15rem;
-  margin-bottom: 1.25rem;
+.review-card__stars {
   position: relative;
   z-index: 1;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 0.15rem;
 }
 
 .star {
   color: var(--border);
 }
 
-.star.filled {
-  color: var(--secondary); /* Uses your warm golden brand color */
+.star.is-filled {
+  color: var(--secondary);
 }
 
-/* ==========================================================================
-   Review Typography Elements
-   ========================================================================== */
-.avis-comment {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  line-height: 1.6;
+.review-card blockquote {
+  margin: 0;
+  flex: 1;
+}
+
+.review-card blockquote p {
+  margin: 0;
   color: var(--muted-foreground);
-  margin: 0 0 2rem 0;
+  font-size: 0.95rem;
   font-style: italic;
-  flex-grow: 1; /* Pushes author header consistently down */
+  line-height: 1.7;
 }
 
-/* Footer & Name Layout */
-.avis-footer {
+.review-card figcaption {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: auto;
-}
-
-.avis-line {
-  display: block;
-  width: 20px;
-  height: 1px;
-  background-color: var(--primary);
-}
-
-.avis-name {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 600;
+  gap: 0.65rem;
   color: var(--foreground);
-  margin: 0;
-  letter-spacing: -0.01em;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.review-card figcaption::before {
+  content: '';
+  width: 1.25rem;
+  height: 2px;
+  background: var(--primary);
 }
