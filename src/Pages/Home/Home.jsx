@@ -1,183 +1,180 @@
-import './Home.css'
-import { useState } from 'react';
-import { Handshake, Shield, InfinityIcon } from 'lucide-react';
+import {
+  Handshake,
+  InfinityIcon,
+  MessageCircle,
+  Plane,
+  ShieldCheck,
+} from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
+import './Home.css';
 import agency from '../../Config/Agency.ts';
 import Avis from '../../Componenets/Avis/Avis';
-import Catalogue from '../../Pages/Catalogue/Catalogue.jsx'
+import Catalogue from '../Catalogue/Catalogue.jsx';
+import heroImage from '../../assets/marrakech-road.jpg';
 
-const LOCATIONS = [
-    { value: "aeroport", label: "Aéroport Mohammed V" },
-    { value: "agence", label: "Agence Casa-Ville" },
-    { value: "hotel", label: "Livraison hôtel" },
+const REVIEWS = [
+  {
+    id: 1,
+    nom: 'Thomas K.',
+    stars: 5,
+    comment:
+      'Voiture impeccable livrée directement à notre hôtel. Service client très réactif via WhatsApp.',
+  },
+  {
+    id: 2,
+    nom: 'Karim Benjelloun',
+    stars: 5,
+    comment:
+      'La voiture était parfaitement propre et livrée à l’heure à l’aéroport de Marrakech. Une équipe professionnelle et arrangeante.',
+  },
+  {
+    id: 3,
+    nom: 'Sarah & Thomas',
+    stars: 5,
+    comment:
+      'Aucun frais caché au retour. Le kilométrage illimité nous a permis de découvrir la région en toute tranquillité.',
+  },
 ];
 
-const CATEGORIES = [
-    { value: "", label: "Toutes catégories" },
-    { value: "Économique", label: "Économique" },
-    { value: "Berline", label: "Berline" },
-    { value: "SUV", label: "SUV" },
-    { value: "Utilitaire", label: "Utilitaire" },
-];
-
-const sampleReviews = [
-    { id: 1, nom: "Thomas K.", stars: 5, comment: "Voiture impeccable livrée directement à notre hôtel. Service client très réactif via WhatsApp." },
-    {
-        id: 2,
-        nom: "Karim Benjelloun",
-        stars: 5,
-        comment: "Service exceptionnel ! La Range Rover était d'une propreté impeccable et livrée à l'heure exacte directement à la sortie de l'Aéroport de Marrakech. Équipe professionnelle et arrangeante sur WhatsApp."
-    },
-    {
-        id: 3,
-        nom: "Sarah & Thomas",
-        stars: 5,
-        comment: "Nous avons loué une citadine pour notre séjour et tout était parfait. Pas de frais cachés ou de mauvaises surprises au moment du retour. Le kilométrage illimité nous a permis de visiter la région l'esprit tranquille."
-    }
-];
+const whatsappMessage = encodeURIComponent(
+  'Bonjour Marrakech Location ! Je souhaite obtenir des informations pour louer un véhicule.',
+);
 
 function Home() {
-    const [lieu, setLieu] = useState(LOCATIONS[0].value);
-    const [depart, setDepart] = useState("");
-    const [retour, setRetour] = useState("");
-    const [categorie, setCategorie] = useState("");
+  const whatsappUrl = `https://wa.me/${agency.whatsapp}?text=${whatsappMessage}`;
 
-    const openWhatsapp = () => {
-        const phoneNumber = agency.whatsapp;
-        const lieuLabel = LOCATIONS.find(l => l.value === lieu)?.label || lieu;
+  return (
+    <div className="home-page">
+      <Helmet>
+        <title>Marrakech Location | Location de voitures à Marrakech</title>
+        <meta
+          name="description"
+          content="Louez votre voiture à Marrakech avec kilométrage illimité, livraison à l’aéroport et assistance WhatsApp 7j/7."
+        />
+        <meta
+          property="og:title"
+          content="Marrakech Location | Location de voitures à Marrakech"
+        />
+        <meta
+          property="og:description"
+          content="Une location simple à Marrakech, avec livraison flexible et assistance locale 7j/7."
+        />
+        <link rel="canonical" href="https://marrakech-agency.vercel.app/" />
+        <link rel="preload" as="image" href={heroImage} />
+      </Helmet>
 
-        const message = encodeURIComponent(
-            `Bonjour Marrakech Location ! Je souhaite réserver une voiture.\n` +
-            `- Lieu de prise en charge : ${lieuLabel}\n` +
-            `- Date de départ : ${depart || 'À préciser'}\n` +
-            `- Date de retour : ${retour || 'À préciser'}` +
-            (categorie ? `\n- Catégorie souhaitée : ${categorie}` : '')
-        );
+      <section className="home-hero" aria-labelledby="home-hero-title">
+        <div className="home-hero__container">
+          <div className="home-hero__content">
+            <p className="home-hero__eyebrow">
+              Location de voitures à Marrakech
+            </p>
 
-        window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
-    };
+            <h1 id="home-hero-title" className="home-hero__title">
+              Louez plus qu’une voiture,
+              <span> choisissez une expérience.</span>
+            </h1>
 
-    return (
-        <div className="home-page">
-            <Helmet>
-                <title>Marrakech Location | Louer une voiture à Marrakech</title>
-                <meta name="description" content="Louez votre voiture à Marrakech au meilleur prix. Kilométrage illimité, livraison gratuite à l'aéroport Mohammed V et assistance WhatsApp 7j/7." />
-                <meta property="og:title" content="Marrakech Location | Louer une voiture à Marrakech" />
-                <meta property="og:description" content="Louez votre voiture à Marrakech au meilleur prix. Kilométrage illimité, livraison à l'aéroport." />
-                <meta property="og:type" content="website" />
-            </Helmet>
-            {/* 1. HERO & RESERVATION ENGINE */}
-            <section className="hero-section">
-                {/* Animation d'apparition en douceur pour tout le bloc d'en-tête */}
-                <div className="hero-content">
-                    <h1 data-aos="fade-up" data-aos-duration="500">Louez plus qu'une voiture, choisissez une expérience.</h1>
+            <p className="home-hero__description">
+              Kilométrage illimité, livraison à l’aéroport ou à votre hébergement
+              et assistance locale réactive 7j/7.
+            </p>
 
-                    <div className="booking-widget" data-aos="fade-up" data-aos-duration="1500">
-                        <div className="booking-widget-row">
-                            <div className="booking-field">
-                                <label htmlFor="hero-lieu">Lieu de prise en charge</label>
-                                <select
-                                    id="hero-lieu"
-                                    value={lieu}
-                                    onChange={(e) => setLieu(e.target.value)}
-                                >
-                                    {LOCATIONS.map(l => (
-                                        <option key={l.value} value={l.value}>{l.label}</option>
-                                    ))}
-                                </select>
-                            </div>
+            <div className="home-hero__actions">
+              <a
+                className="home-hero__button home-hero__button--primary"
+                href="#fleet-preview"
+              >
+                Découvrir la flotte
+              </a>
 
-                            <div className="booking-field">
-                                <label htmlFor="hero-categorie">Catégorie</label>
-                                <select
-                                    id="hero-categorie"
-                                    value={categorie}
-                                    onChange={(e) => setCategorie(e.target.value)}
-                                >
-                                    {CATEGORIES.map(c => (
-                                        <option key={c.value} value={c.value}>{c.label}</option>
-                                    ))}
-                                </select>
-                            </div>
-                        </div>
+              <a
+                className="home-hero__button home-hero__button--secondary"
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle aria-hidden="true" />
+                Réserver via WhatsApp
+                <span className="sr-only">, ouvre un nouvel onglet</span>
+              </a>
+            </div>
 
-                        <div className="booking-widget-row">
-                            <div className="booking-field">
-                                <label htmlFor="hero-depart">Date de départ</label>
-                                <input
-                                    id="hero-depart"
-                                    type="datetime-local"
-                                    value={depart}
-                                    onChange={(e) => setDepart(e.target.value)}
-                                />
-                            </div>
-
-                            <div className="booking-field">
-                                <label htmlFor="hero-retour">Date de retour</label>
-                                <input
-                                    id="hero-retour"
-                                    type="datetime-local"
-                                    value={retour}
-                                    onChange={(e) => setRetour(e.target.value)}
-                                />
-                            </div>
-                        </div>
-
-                        <button className="booking-cta">
-                            Voir les voitures disponibles
-                        </button>
-
-                        <button className="booking-whatsapp-link" onClick={openWhatsapp}>
-                            <i className="bi bi-whatsapp"></i>
-                            Réserver directement via WhatsApp
-                        </button>
-
-                        <div className="hero-trust-badges">
-                            <span className="badge-item"><span className="checkmark">✓</span> Livraison à l’aéroport</span>
-                            <span className="badge-divider">·</span>
-                            <span className="badge-item"><span className="checkmark">✓</span> Assurance incluse</span>
-                            <span className="badge-divider">·</span>
-                            <span className="badge-item"><span className="checkmark">✓</span> Assistance WhatsApp 7j/7</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* 2. FLEET PREVIEW SECTION */}
-            <Catalogue page={false} />
-
-            {/* 3. REVIEWS SECTION */}
-            <section className="reviews-section">
-                <div className="reviews-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-                    {sampleReviews.map((review) => (
-                        <Avis 
-                            key={review.id} 
-                            {...review}
-                        />
-                    ))}
-                </div>
-            </section>
-
-            {/* 4. PREMIUM ADVANTAGES */}
-            <section className="advantages-section">
-                {/* Avantage 1 : Glisse depuis la gauche */}
-                <div className="advantage-item" data-aos="fade-up">
-                    <h3><InfinityIcon color='#B23A2A' /> Kilométrage Illimité</h3>
-                    <p>Profitez de votre voyage sans vous soucier des distances parcourues.</p>
-                </div>
-                {/* Avantage 2 : Monte depuis le bas */}
-                <div className="advantage-item" data-aos="fade-up">
-                    <h3><Shield color='#B23A2A' /> Protection complète incluse</h3>
-                    <p>Conduisez l'esprit tranquille grâce à nos garanties complètes adaptées.</p>
-                </div>
-                {/* Avantage 3 : Glisse depuis la droite */}
-                <div className="advantage-item" data-aos="fade-up">
-                    <h3><Handshake color='#B23A2A' /> Assistance premium 7j/7</h3>
-                    <p>Notre équipe locale vous accompagne à chaque étape de votre road trip.</p>
-                </div>
-            </section>
+            <ul className="home-hero__benefits" aria-label="Services inclus">
+              <li>
+                <Plane aria-hidden="true" />
+                Livraison à l’aéroport
+              </li>
+              <li>
+                <InfinityIcon aria-hidden="true" />
+                Kilométrage illimité
+              </li>
+              <li>
+                <ShieldCheck aria-hidden="true" />
+                Assurance incluse
+              </li>
+            </ul>
+          </div>
         </div>
-    )
+      </section>
+
+      <div id="fleet-preview" className="fleet-preview">
+        <Catalogue isPreview />
+      </div>
+
+      <section className="advantages-section" aria-labelledby="advantages-title">
+        <div className="home-section-container">
+          <div className="home-section-heading">
+            <p className="home-section-kicker">Pourquoi nous choisir</p>
+            <h2 id="advantages-title">
+              Une location simple, avec l’essentiel déjà inclus
+            </h2>
+          </div>
+
+          <div className="advantages-grid">
+            <article className="advantage-item">
+              <InfinityIcon className="advantage-item__icon" aria-hidden="true" />
+              <div>
+                <h3>Kilométrage illimité</h3>
+                <p>Explorez Marrakech et sa région sans compter les kilomètres.</p>
+              </div>
+            </article>
+
+            <article className="advantage-item">
+              <ShieldCheck className="advantage-item__icon" aria-hidden="true" />
+              <div>
+                <h3>Assurance incluse</h3>
+                <p>Les conditions de couverture et de caution sont expliquées avant votre départ.</p>
+              </div>
+            </article>
+
+            <article className="advantage-item">
+              <Handshake className="advantage-item__icon" aria-hidden="true" />
+              <div>
+                <h3>Assistance locale 7j/7</h3>
+                <p>Une équipe joignable avant, pendant et après votre location.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="reviews-section" aria-labelledby="reviews-title">
+        <div className="home-section-container">
+          <div className="home-section-heading">
+            <p className="home-section-kicker">Expériences clients</p>
+            <h2 id="reviews-title">Des voyageurs accompagnés du premier message au retour</h2>
+          </div>
+
+          <div className="reviews-grid">
+            {REVIEWS.map((review) => (
+              <Avis key={review.id} {...review} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }
 
 export default Home;

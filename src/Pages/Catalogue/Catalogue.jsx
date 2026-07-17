@@ -1,8 +1,9 @@
-import './Catalogue.css'
-import { useState, useMemo, useRef } from 'react'; // 💡 Removed unused useEffect
+import './Catalogue.css';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import CarCard from '../../Componenets/CarsCard/CarCard';
+import BookingDialog from '../../Componenets/BookingDialog/BookingDialog';
 
 const FULL_FLEET = [
   { id: 1, name: "Range Rover Evoque", category: "SUV", transmission: "Auto", seats: 5, luggage: "3 Bagages", price: 85, image: "https://images.unsplash.com/photo-1508974239320-0a029497e820?w=500&q=80" },
@@ -47,37 +48,33 @@ const FILTER_TABS = [
 
 const CARDS_PER_PAGE = 9;
 
-function Catalogue({ page }) {
+function Catalogue({ isPreview = false }) {
   const [activeTab, setActiveTab] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Référence pour cibler le haut de la liste
   const listTopRef = useRef(null);
-
-  // États pour la fenêtre modale de réservation dynamique
   const [selectedCar, setSelectedCar] = useState(null);
-  const [startDate, setStartDate] = useState('');
-  const [durationDays, setDurationDays] = useState(1);
 
-  // Filtrage basé sur l'onglet actif
   const filteredCars = useMemo(() => {
     return activeTab
       ? FULL_FLEET.filter(car => car.category.toLowerCase() === activeTab.toLowerCase())
       : FULL_FLEET;
   }, [activeTab]);
 
-  // Nouvelle fonction pour gérer le changement de page de la pagination + Scroll ciblé
   const handlePageChange = (newPage) => {
     setCurrentPage(newPage);
+
     if (listTopRef.current) {
       listTopRef.current.scrollIntoView({
-        behavior: 'smooth',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth',
         block: 'start'
       });
+      listTopRef.current.focus({ preventScroll: true });
     }
   };
 
-  // Calculs pour la pagination
   const totalPages = Math.ceil(filteredCars.length / CARDS_PER_PAGE);
   const displayedCars = useMemo(() => {
     const indexOfLastCar = currentPage * CARDS_PER_PAGE;
@@ -85,93 +82,37 @@ function Catalogue({ page }) {
     return filteredCars.slice(indexOfFirstCar, indexOfLastCar);
   }, [filteredCars, currentPage]);
 
-  const totalPrice = useMemo(() => {
-    return selectedCar ? selectedCar.price * durationDays : 0;
-  }, [selectedCar, durationDays]);
-
-  const handleWhatsAppSubmit = (e) => {
-    e.preventDefault();
-    if (!selectedCar || !startDate) return;
-
-    const phoneNumber = "212601109965";
-    const formattedDate = new Date(startDate).toLocaleDateString('fr-FR', {
-      day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
-    });
-
-    const message = encodeURIComponent(
-      `✨ *Nouvelle Demande de Réservation* ✨\n\n` +
-      `🚗 *Véhicule :* ${selectedCar.name} (${selectedCar.category})\n` +
-      `📅 *Date de Prise en charge :* ${formattedDate}\n` +
-      `⏱️ *Durée :* ${durationDays} jour${durationDays > 1 ? 's' : ''}\n` +
-      `💰 *Prix Total Estimé :* ${totalPrice} MAD\n\n` +
-      `Merci de me confirmer la disponibilité !`
-    );
-
-    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank', 'noopener,noreferrer');
-    setSelectedCar(null);
-  };
-
-  const renderBookingModal = () => {
-    if (!selectedCar) return null;
-    return (
-      <div className="modal-overlay" onClick={() => setSelectedCar(null)}>
-        <div className="modal-window" onClick={(e) => e.stopPropagation()}>
-          <button className="modal-close-btn" onClick={() => setSelectedCar(null)}>×</button>
-          <div className="modal-header">
-            <h2>Configurer votre réservation</h2>
-            <p className="modal-car-selection">Véhicule choisi : <strong>{selectedCar.name}</strong> ({selectedCar.price} MAD / jour)</p>
-          </div>
-          <form onSubmit={handleWhatsAppSubmit} className="modal-form">
-            <div className="modal-field">
-              <label>Date & Heure de prise en charge</label>
-              <input type="datetime-local" value={startDate} onChange={(e) => setStartDate(e.target.value)} required />
-            </div>
-            <div className="modal-field">
-              <label>Nombre de jours de location</label>
-              <div className="counter-input-row">
-                <input type="number" min="1" max="90" value={durationDays} onChange={(e) => setDurationDays(Math.max(1, parseInt(e.target.value) || 1))} required />
-                <span className="unit-label">Jour{durationDays > 1 ? 's' : ''}</span>
-              </div>
-            </div>
-            <div className="modal-total-summary">
-              <span className="total-title">Prix Total Estimé :</span>
-              <span className="total-amount">{totalPrice} MAD <small>/ {durationDays} j</small></span>
-            </div>
-            <button type="submit" className="modal-submit-cta">
-              <i className="bi bi-whatsapp"></i> Réserver sur WhatsApp
-            </button>
-          </form>
-        </div>
-      </div>
-    );
-  };
-
-  // CASE: PAGE ACCUEIL
-  if (page === false) {
+  if (isPreview) {
     return (
       <>
-        <section className="fleet-section">
-          <div className="section-header" data-aos="fade-up">
-            <h2>Véhicules À La Une</h2>
+        <section className="fleet-section" aria-labelledby="featured-fleet-title">
+          <div className="section-header">
+            <p className="section-kicker">Notre sélection</p>
+            <h2 id="featured-fleet-title">Véhicules à la une</h2>
             <p>Une sélection de nos véhicules les plus demandés pour arpenter la ville ocre.</p>
           </div>
           <div className="fleet-grid">
             {FULL_FLEET.slice(0, 3).map((car) => (
-              <CarCard key={car.id} {...car} onBook={() => setSelectedCar(car)} data-aos="fade-up" />
+              <CarCard key={car.id} {...car} onBook={() => setSelectedCar(car)} />
             ))}
           </div>
-          <div className="catalogue-cta-container" data-aos="fade-up">
-            <Link to='/catalogue' onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })} className="btn-link-editorial">
-              Voir Tout Le Catalogue →
+          <div className="catalogue-cta-container">
+            <Link to="/catalogue" className="btn-link-editorial">
+              Voir tout le catalogue <span aria-hidden="true">→</span>
             </Link>
           </div>
         </section>
-        {renderBookingModal()}
+        {selectedCar && (
+          <BookingDialog
+            key={selectedCar.id}
+            car={selectedCar}
+            onClose={() => setSelectedCar(null)}
+          />
+        )}
       </>
     );
   }
 
-  // CASE: CATALOGUE COMPLET
   return (
     <div className="catalogue-page">
       <Helmet>
@@ -179,23 +120,26 @@ function Catalogue({ page }) {
         <meta name="description" content="Découvrez notre catalogue complet de voitures de location à Marrakech : Citadines, berlines confortables, SUV familiaux et utilitaires." />
         <meta property="og:title" content="Notre Flotte de Véhicules | Marrakech Location" />
         <meta property="og:description" content="Découvrez notre catalogue complet de voitures de location à Marrakech : Citadines, Berlines et SUV." />
+        <link rel="canonical" href="https://marrakech-agency.vercel.app/catalogue" />
       </Helmet>
-      <section className="catalogue-hero" data-aos="fade-up">
-        <span className="catalogue-subtitle">Notre Flotte</span>
-        <h1>Choisissez votre prochaine destination</h1>
-        <p>Des citadines agiles pour la ville aux SUV premium pour vos escapades, trouvez le véhicule idéal.</p>
+      <section className="catalogue-hero" aria-labelledby="catalogue-title">
+        <p className="catalogue-subtitle">Notre flotte</p>
+        <h1 id="catalogue-title">Choisissez le véhicule adapté à votre séjour</h1>
+        <p>Des citadines agiles pour la ville aux SUV pour vos escapades, comparez nos modèles et demandez leur disponibilité.</p>
       </section>
 
-      {/* Point d'ancrage pour le défilement automatique */}
-      <div ref={listTopRef} className="catalogue-filters-bar">
-        <div className="tabs-container" data-aos="fade-up">
+      <div ref={listTopRef} className="catalogue-filters-bar" tabIndex="-1">
+        <div className="tabs-container" role="group" aria-label="Filtrer les véhicules par catégorie">
           {FILTER_TABS.map((tab) => (
             <button
+              type="button"
               key={tab.id}
               className={`filter-tab ${activeTab === tab.value ? 'active' : ''}`}
+              aria-pressed={activeTab === tab.value}
+              aria-controls="catalogue-results"
               onClick={() => {
                 setActiveTab(tab.value);
-                setCurrentPage(1); // 💡 State batched here directly on user interaction!
+                setCurrentPage(1);
               }}
             >
               {tab.label}
@@ -204,25 +148,31 @@ function Catalogue({ page }) {
         </div>
       </div>
 
-      <section className="catalogue-container">
-        <div className="catalogue-grid">
+      <section className="catalogue-container" aria-labelledby="catalogue-results-title">
+        <h2 id="catalogue-results-title" className="sr-only">Véhicules disponibles</h2>
+        <p className="catalogue-results-status" aria-live="polite">
+          {filteredCars.length} véhicule{filteredCars.length > 1 ? 's' : ''} dans cette sélection
+        </p>
+
+        <div id="catalogue-results" className="catalogue-grid">
           {displayedCars.length > 0 ? (
             displayedCars.map((car) => (
               <div key={car.id} className="catalogue-card-wrapper">
-                <CarCard {...car} onBook={() => setSelectedCar(car)} data-aos="fade-up" />
+                <CarCard {...car} onBook={() => setSelectedCar(car)} />
               </div>
             ))
           ) : (
             <div className="catalogue-empty">
               <h3>Aucun véhicule disponible</h3>
-              <p>We do not have any models matching this category at the moment.</p>
+              <p>Aucun modèle ne correspond à cette catégorie pour le moment.</p>
             </div>
           )}
         </div>
 
         {totalPages > 1 && (
-          <div className="pagination-container" data-aos="fade-up">
+          <nav className="pagination-container" aria-label="Pagination du catalogue">
             <button
+              type="button"
               className="pagination-btn"
               onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
               disabled={currentPage === 1}
@@ -235,17 +185,24 @@ function Catalogue({ page }) {
             </span>
 
             <button
+              type="button"
               className="pagination-btn"
               onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
               disabled={currentPage === totalPages}
             >
               Suivant →
             </button>
-          </div>
+          </nav>
         )}
       </section>
 
-      {renderBookingModal()}
+      {selectedCar && (
+        <BookingDialog
+          key={selectedCar.id}
+          car={selectedCar}
+          onClose={() => setSelectedCar(null)}
+        />
+      )}
     </div>
   );
 }

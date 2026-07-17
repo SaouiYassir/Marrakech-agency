@@ -1,9 +1,4 @@
 User-agent: *
-Disallow: /eslint.config.js
-Disallow: /vite.config.js
-Disallow: /package.json
-Disallow: /package-lock.json
-
 Allow: /
 
 Sitemap: https://marrakech-agency.vercel.app/sitemap.xml

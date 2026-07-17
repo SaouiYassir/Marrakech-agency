@@ -1,452 +1,301 @@
 .home-page {
-  font-family: var(--font-body);
-  background-color: var(--background);
+  min-width: 0;
+  overflow-x: clip;
   color: var(--foreground);
+  background: var(--background);
 }
 
-.hero-section {
-  position: relative;
-  min-height: 85vh;
-  background: linear-gradient(rgba(31, 26, 23, 0.5), rgba(31, 26, 23, 0.25)), 
-              url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1600') no-repeat center center/cover;
+.home-hero {
+  min-height: calc(100svh - var(--header-height));
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 5rem 5%;
+  color: #fffaf6;
+  background-color: #1f1613;
+  background-image:
+    linear-gradient(90deg, rgba(31, 22, 19, 0.94), rgba(31, 22, 19, 0.74)),
+    url('../../assets/marrakech-road.jpg');
+  background-position: 62% center;
+  background-size: cover;
 }
 
-.hero-content {
-  width: 100%;
-  max-width: 900px;
+.home-hero__container,
+.home-section-container {
+  width: min(calc(100% - 2rem), var(--content-width));
+  margin-inline: auto;
+}
+
+.home-hero__container {
+  padding-block: 4rem;
+}
+
+.home-hero__content {
+  max-width: 45rem;
   display: flex;
   flex-direction: column;
-  gap: 3.5rem;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  gap: 1.5rem;
 }
 
-.hero-content h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
-  font-weight: 700;
-  color: var(--primary-foreground);
-  max-width: 800px;
-  line-height: 1.15;
-  text-shadow: 0 4px 24px rgba(31, 26, 23, 0.3);
+.home-hero__eyebrow,
+.home-section-kicker {
   margin: 0;
-}
-
-.booking-widget {
-  background-color: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding: 2.5rem;
-  width: 100%;
-  box-shadow: 0 24px 48px rgba(31, 26, 23, 0.12);
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.booking-widget-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-
-.booking-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem; /* Espace entre le label et le select */
-  width: 100%;
-}
-
-.booking-field label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #4a5568; /* Couleur gris foncé élégante */
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
-.booking-field select {
+.home-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: rgba(255, 250, 246, 0.82);
+}
+
+.home-hero__eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 2px;
+  background: #e77969;
+}
+
+.home-hero__title {
+  max-width: 15ch;
+  margin: 0;
+  color: #fffaf6;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 10vw, 4.85rem);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.home-hero__title span {
+  color: #ed8a7b;
+}
+
+.home-hero__description {
+  max-width: 38rem;
+  margin: 0;
+  color: rgba(255, 250, 246, 0.84);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.home-hero__actions {
   width: 100%;
-  padding: 0.85rem 2.5rem 0.85rem 1rem; /* Plus d'espace à droite pour la flèche personnalisée */
-  font-size: 1rem;
-  font-weight: 500;
-  color: #2d3748;
-  background-color: #ffffff;
-  border: 1.5px solid #e2e8f0; /* Bordure fine grise */
-  border-radius: 8px; /* Angles arrondis modernes */
-  outline: none;
-  cursor: pointer;
-  transition: all 0.25s ease-in-out;
-
-  /* Suppression de la flèche par défaut du navigateur */
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-
-  /* Ajout d'une flèche personnalisée en SVG encodé */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23B23A2A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.2rem;
-}
-
-.booking-field select:hover {
-  border-color: #cbd5e1;
-  background-color: #f8fafc;
-}
-
-/* Effet lors du clic/focus (Active) */
-.booking-field select:focus {
-  border-color: #B23A2A; /* Utilisation de la couleur rouge de votre logo/charte */
-  box-shadow: 0 0 0 3px rgba(178, 58, 42, 0.15); /* Halo lumineux subtil */
-}
-
-/* Optionnel : Style basique des balises <option> à l'intérieur */
-.booking-field select option {
-  color: #2d3748;
-  background-color: #ffffff;
-  padding: 10px;
-  font-size: 1rem;
-}
-
-.booking-field input {
-  width: 100%;
-  padding: 0.9rem 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-button);
-  background-color: var(--background);
-  font-family: var(--font-body);
-  color: var(--foreground);
-  font-size: 0.95rem;
-  outline: none;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-
-.booking-field input:focus {
-  border-color: var(--primary);
-  background-color: #ffffff;
-}
-
-.booking-cta {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 1rem 2rem;
-  border: none;
-  border-radius: var(--radius-button);
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  margin-top: 0.5rem;
-}
-
-.booking-cta:hover {
-  background-color: #922f22; 
-  transform: translateY(-1px);
-}
-
-.booking-whatsapp-link {
-  background-color: transparent;
-  color: #25d366; 
-  border: 1px solid rgba(37, 211, 102, 0.3);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 0.9rem 2rem;
-  border-radius: var(--radius-button);
-  cursor: pointer;
   display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.home-hero__button {
+  min-height: 3.1rem;
+  width: 100%;
+  padding: 0.8rem 1.4rem;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
-}
-
-.booking-whatsapp-link i {
-  font-size: 1.2rem;
-}
-
-.booking-whatsapp-link:hover {
-  background-color: rgba(37, 211, 102, 0.06);
-  border-color: #25d366;
-}
-
-.fleet-section {
-  padding: 6rem 5%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.section-header {
+  gap: 0.6rem;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: var(--radius-button);
+  font-weight: 700;
   text-align: center;
-  margin-bottom: 4rem;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
-.section-header h2 {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  color: var(--foreground);
-  margin-bottom: 1rem;
+.home-hero__button svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
-.section-header p {
-  color: var(--muted-foreground);
-  font-size: 1.1rem;
-  max-width: 600px;
-  margin: 0 auto;
+.home-hero__button--primary {
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
-.fleet-grid {
+.home-hero__button--secondary {
+  background: rgba(255, 250, 246, 0.09);
+  border-color: rgba(255, 250, 246, 0.38);
+}
+
+.home-hero__benefits {
+  width: 100%;
+  margin: 0;
+  padding: 1.5rem 0 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2.5rem;
+  gap: 0.85rem;
+  color: rgba(255, 250, 246, 0.84);
+  border-top: 1px solid rgba(255, 250, 246, 0.25);
+  list-style: none;
+}
+
+.home-hero__benefits li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.home-hero__benefits svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  color: #ed8a7b;
+}
+
+.fleet-preview {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.advantages-section,
+.reviews-section {
+  padding-block: 4rem;
+  border-top: 1px solid var(--border);
 }
 
 .advantages-section {
-  background-color: var(--muted);
-  border-top: 1px solid var(--border);
-  padding: 6rem 5%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 4rem;
-  text-align: center;
-}
-
-.advantage-item {
-  max-width: 320px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.advantage-item h3 {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--foreground);
-  margin: 0;
-}
-
-.advantage-item p {
-  color: var(--muted-foreground);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin: 0;
+  background: var(--muted);
 }
 
 .reviews-section {
-  padding: 6rem 5%;
-  background-color: var(--background);
-  border-top: 1px solid var(--border);
+  background: var(--background);
 }
 
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2.5rem;
-  max-width: 1200px;
-  margin: 0 auto;
+.home-section-heading {
+  max-width: 45rem;
+  margin-bottom: 2.5rem;
 }
 
-/* Optional section heading adjustments if needed to match the fleet section */
-.reviews-section .section-header {
-  text-align: center;
-  margin-bottom: 4rem;
-}
-
-.reviews-section .section-header h2 {
-  font-family: var(--font-display);
-  font-size: 2.5rem;
-  color: var(--foreground);
-  margin-bottom: 1rem;
-}
-
-.reviews-section .section-header p {
-  color: var(--muted-foreground);
-  font-size: 1.1rem;
-}
-
-@media screen and (max-width: 768px) {
-  .hero-section {
-    padding: 3.5rem 1rem;
-  }
-
-  .booking-widget {
-    padding: 1.5rem;
-    gap: 1.25rem;
-    transform: scale(0.9);
-  }
-
-  .booking-widget-row {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-  
-  .section-header h2 {
-    font-size: 2rem;
-  }
-
-  .reviews-section {
-    padding: 4rem 5%;
-  }
-
-  .reviews-grid {
-    gap: 2rem;
-  }
-
-}
-
-
-/* Update your existing booking field input rule to include these */
-.booking-field input[type="datetime-local"] {
-  -webkit-appearance: none; /* Disables default iOS inner shadow/styling */
-  appearance: none;
-  min-height: 45px; /* Ensures plenty of touch target area */
-  display: flex;
-  align-items: center;
-}
-
-/* Fixes display issues with the placeholder/native text alignment inside Safari */
-.booking-field input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  cursor: pointer;
-  opacity: 0.6;
-  filter: invert(0.2); /* Tint it dark to match your theme text */
-}
-
-
-/* ==========================================================================
-   Premium Catalogue Link Styling
-   ========================================================================== */
-.btn-link-editorial {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--foreground);
-  text-decoration: none;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  position: relative;
-  padding: 0.5rem 0;
-  margin-top: 2rem;
-  transition: color 0.3s ease;
-}
-
-/* Subtle color change on hover */
-.btn-link-editorial:hover {
+.home-section-kicker {
+  margin-bottom: 0.75rem;
   color: var(--primary);
 }
 
-/* Elegant Animated Underline Effect */
-.btn-link-editorial::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: var(--primary);
-  transform: scaleX(0.3); /* Starts compact and elegant */
-  transform-origin: bottom left;
-  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+.home-section-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-/* Expand the accent line smoothly across on hover */
-.btn-link-editorial:hover::after {
-  transform: scaleX(1);
+.advantages-grid,
+.reviews-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
 }
 
-.catalogue-cta-container {
-  display: flex;
-  justify-content: center; /* Centers horizontal items completely */
-  align-items: center;
-  width: 100%;
-  margin-top: 3.5rem; /* Replaces the link's top margin with proper container breathing room */
+.advantage-item {
+  padding-top: 1.4rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
 }
 
-/* Minor tweak to your existing link styles to ensure clean line rendering */
-.btn-link-editorial {
-  margin-top: 0 !important; /* Clears out structural shifts */
+.advantage-item__icon {
+  width: 1.65rem;
+  height: 1.65rem;
+  color: var(--primary);
 }
 
-
-.hero-trust-badges {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap; /* Allows cards to wrap beautifully on small mobile screens */
-  gap: 0.75rem;
-  margin-top: 2rem;
-  width: 100%;
-  animation: fadeInBadges 0.8s ease-out both;
+.advantage-item h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 
-.badge-item {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 500;
-  /* Change from light color to your dark body font color */
-  color: var(--foreground); 
-  letter-spacing: 0.01em;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  /* Remove the dark text-shadow since we are on a clean light background now */
-  text-shadow: none; 
+.advantage-item p {
+  margin: 0;
+  color: var(--muted-foreground);
+  line-height: 1.65;
 }
 
-/* Make the checkmark pop out using your signature terracotta red */
-.badge-item .checkmark {
-  color: var(--primary); 
-  font-weight: 700;
-}
-
-/* Adjust the divider dot to be a subtle dark tone */
-.badge-divider {
-  color: var(--border);
-  opacity: 0.8;
-  font-size: 1.2rem;
-  user-select: none;
-}
-
-/* Pops out the check icon with your secondary warm golden accent */
-.badge-item .checkmark {
-  color: var(--secondary); 
-  font-weight: 700;
-}
-
-
-
-/* Animation depth delay */
-@keyframes fadeInBadges {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+@media (hover: hover) {
+  .home-hero__button--primary:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .home-hero__button--secondary:hover {
+    color: #1f1613;
+    background: #fffaf6;
+    border-color: #fffaf6;
+    transform: translateY(-2px);
   }
 }
 
-@media screen and (max-width: 576px) {
-  .hero-trust-badges {
-    flex-direction: column; /* Stack vertically if phone views are tight */
-    gap: 0.5rem;
-    margin-top: 1.5rem;
+@media (min-width: 36rem) {
+  .home-hero__actions {
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
-  
-  .badge-divider {
-    display: none; /* Hide dots on vertical screens */
+
+  .home-hero__button {
+    width: auto;
+  }
+
+  .home-hero__benefits,
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 48rem) {
+  .home-hero__container,
+  .home-section-container {
+    width: min(calc(100% - 3rem), var(--content-width));
+  }
+
+  .home-hero__container {
+    padding-block: 5rem;
+  }
+
+  .home-hero__benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .advantages-section,
+  .reviews-section {
+    padding-block: 5rem;
+  }
+
+  .advantages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .home-hero {
+    background-image:
+      linear-gradient(90deg, rgba(31, 22, 19, 0.98) 0%, rgba(31, 22, 19, 0.86) 48%, rgba(31, 22, 19, 0.28) 100%),
+      url('../../assets/marrakech-road.jpg');
+    background-position: center;
+  }
+
+  .home-hero__container {
+    padding-block: 6rem;
+  }
+
+  .advantages-grid,
+  .reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .advantages-section,
+  .reviews-section {
+    padding-block: 6rem;
   }
 }
